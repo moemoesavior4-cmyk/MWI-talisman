@@ -531,7 +531,7 @@
       </table>
       <div class="small-note" style="margin-top:10px;">
         ※ 路線 A 期望調諧次數 = <code>(6 - 起始等級) / 0.15</code>（每級 6.67 顆，接受所有 +1、拒絕不變或降級）+ 1 鎖定。<br/>
-        ※ 路線 B 期望成本 = <code>1 鎖定 + 21.33 重鑄</code>（3 格未鎖出至少 1 條 G6 機率 4.69%）+ 免費解鎖 + <code>3.5 置換</code>（4 格轉移 G6 到目標格約 25%~33%）+ <code>1 再鎖定</code>。
+        ※ 路線 B 期望成本 = <code>1 鎖定 + 21.34 重鑄</code>（3 格未鎖出至少 1 條 G6 機率 4.69%）+ 免費解鎖 + <code>4.0 置換</code>（4 格均勻洗牌轉移 G6 到目標格機率 25%）+ <code>1 再鎖定</code>。
       </div>
     </div>
 
@@ -781,18 +781,27 @@
           </select>
         </div>
         <div class="ctrl-group">
-          <label for="dpsEnemyRes">敵人護甲／抗性：</label>
+          <label for="dpsEnemyRes">敵人護甲／三抗：</label>
           <select id="dpsEnemyRes">
-            <option value="0" selected>0（先不管怪物防禦）</option>
-            <option value="50">50（中抗／中甲怪）</option>
-            <option value="100">100（高抗／高甲王）</option>
+            <option value="0" selected>0（木樁無抗）</option>
+            <option value="50">50（中抗／中甲）</option>
+            <option value="100">100（100三抗／100護甲）</option>
             <option value="200">200（超高防禦王）</option>
           </select>
+        </div>
+        <div class="ctrl-group">
+          <label for="dpsEnemyEvasion">敵人閃避評分：</label>
+          <input id="dpsEnemyEvasion" type="number" min="0" step="50" value="0" style="width:74px;" />
         </div>
         <div class="ctrl-group">
           <label for="dpsUpgradeCostYi">B 組額外花費（B）：</label>
           <input id="dpsUpgradeCostYi" type="number" min="0" step="0.1" value="5" style="width:74px;" />
         </div>
+      </div>
+      <div class="preset-bar" style="margin-top:8px;">
+        <span class="small-note" style="align-self:center;margin-right:2px;">怪物環境預設：</span>
+        <button class="sm" onclick="dpsApplyMonsterPreset('dummy')">🎯 0閃0抗木樁（100%命中）</button>
+        <button class="sm primary" onclick="dpsApplyMonsterPreset('d4t0')">🐉 D4T0 單體怪（500閃避 / 100三抗 / 100護甲）</button>
       </div>
     </div>
 
@@ -823,7 +832,7 @@
         <button class="sm" onclick="dpsCopyAToB()">📋 重置 B 組 = A 組</button>
       </h2>
       <div class="preset-bar">
-        <button id="dpsQuickWepBtn" class="sm fire" onclick="dpsQuickTest('wep_plus1')">⚔️ 主手武器+1</button>
+        <button class="sm fire" onclick="dpsQuickTest('armor_all_plus1')">🛡️ 廣義防具全+1（頭上下手腳副手暴飲，可連按）</button>
         <button class="sm primary" onclick="dpsQuickTest('g6_echo')">🌟 裝獵戶+5 ＋ 單條 G6 ✦回響</button>
         <button class="sm primary" onclick="dpsQuickTest('g6_smite')">🌟 裝獵戶+5 ＋ 單條 G6 ✦制裁</button>
         <button class="sm" onclick="dpsQuickTest('g1_echo')">✨ 裝獵戶+5 ＋ 單條 G1 ✦回響</button>
@@ -832,7 +841,19 @@
         <button class="sm green" onclick="dpsQuickTest('mid_3')">💎 裝獵戶+5 ＋ 3 顆寫實中階石（自動配職）</button>
         <button class="sm" onclick="dpsQuickTest('from_tab1')">📥 把第 1 頁符石裝到 B 組槽 1</button>
       </div>
-      <div id="dpsQuickNote" class="small-note"></div>
+      <div class="preset-bar" style="margin-top:6px;">
+        <span class="small-note" style="align-self:center;margin-right:2px;">單部位強化+1（可連按疊加）：</span>
+        <button id="dpsQuickWepBtn" class="sm fire" onclick="dpsQuickTest('slot_plus1:main_hand')">⚔️ 武器+1</button>
+        <button class="sm" onclick="dpsQuickTest('slot_plus1:head')">🪖 頭+1</button>
+        <button class="sm" onclick="dpsQuickTest('slot_plus1:body')">👕 上衣+1</button>
+        <button class="sm" onclick="dpsQuickTest('slot_plus1:legs')">👖 褲子+1</button>
+        <button class="sm" onclick="dpsQuickTest('slot_plus1:hands')">🧤 手套+1</button>
+        <button class="sm" onclick="dpsQuickTest('slot_plus1:feet')">🥾 鞋子+1</button>
+        <button class="sm" onclick="dpsQuickTest('slot_plus1:off_hand')">🛡️ 副手+1</button>
+        <button class="sm" onclick="dpsQuickTest('slot_plus1:pouch')">🧪 暴飲(袋子)+1</button>
+        <button class="sm" onclick="dpsCopyAToB()" style="opacity:.85;">↺ 歸零</button>
+      </div>
+      <div id="dpsQuickNote" class="small-note" style="margin-top:8px;line-height:1.55;"></div>
     </div>
 
     <!-- AUTO BENCHMARK TABLE BASED ON USER'S A CONFIG -->
@@ -1072,7 +1093,7 @@ const FALLBACK_MARKET = {
     balance_rune:{a:6450000,b:4736000}, infinity_rune:{a:5980000,b:4016000},
     talisman_belt:{a:159000000,b:141000000}, dragon_belt:{a:520000000,b:440000000}, orions_belt:{a:1495000000,b:592000000}
   },
-  raw: {"/items/philosophers_mirror":{"0":{"a":592000000,"b":576000000}},"/items/talisman_belt":{"5":{"a":306000000,"b":300000000},"0":{"a":154800000,"b":140000000}},"/items/dragon_belt":{"5":{"a":600000000,"b":110000000},"0":{"a":454400000,"b":408000000}},"/items/orions_belt":{"5":{"a":1710000000,"b":855000000},"10":{"a":5600000000,"b":1530000000},"0":{"a":-1,"b":756000000}},"/items/blazing_trident":{"0":{"a":214400000,"b":198400000},"5":{"a":224000000,"b":-1},"7":{"a":250000000,"b":228000000},"8":{"a":336000000,"b":-1},"10":{"a":500000000,"b":480000000},"12":{"a":1400000000,"b":1300000000},"13":{"a":2650000000,"b":2500000000},"14":{"a":4800000000,"b":-1}},"/items/blooming_trident":{"0":{"a":232000000,"b":208800000},"5":{"a":250000000,"b":-1},"6":{"a":270000000,"b":-1},"7":{"a":290000000,"b":240000000},"8":{"a":342000000,"b":300000000},"10":{"a":550000000,"b":510000000},"11":{"a":870000000,"b":765000000},"12":{"a":1450000000,"b":-1},"13":{"a":2700000000,"b":2600000000}},"/items/chaotic_flail":{"0":{"a":244000000,"b":232000000},"5":{"a":275000000,"b":-1},"7":{"a":285000000,"b":260000000},"8":{"a":330000000,"b":-1},"10":{"a":612500000,"b":520000000},"12":{"a":1450000000,"b":1350000000},"13":{"a":-1,"b":2650000000},"14":{"a":5000000000,"b":4400000000}},"/items/cursed_bow":{"0":{"a":240000000,"b":224000000},"5":{"a":265000000,"b":-1},"6":{"a":285000000,"b":-1},"7":{"a":255000000,"b":224000000},"8":{"a":376000000,"b":312000000},"10":{"a":580000000,"b":510000000},"11":{"a":940000000,"b":-1},"12":{"a":1530000000,"b":1300000000},"13":{"a":-1,"b":2750000000},"14":{"a":5200000000,"b":-1}},"/items/furious_spear":{"0":{"a":230400000,"b":-1},"5":{"a":245000000,"b":-1},"6":{"a":265000000,"b":-1},"7":{"a":260000000,"b":236000000},"8":{"a":392000000,"b":-1},"10":{"a":520000000,"b":-1},"11":{"a":920000000,"b":590000000},"12":{"a":1375000000,"b":-1},"13":{"a":2600000000,"b":2550000000},"14":{"a":4800000000,"b":-1}},"/items/griffin_bulwark":{"0":{"a":266000000,"b":248000000},"5":{"a":285000000,"b":236000000},"6":{"a":312000000,"b":-1},"7":{"a":324000000,"b":285000000},"8":{"a":368000000,"b":318000000},"10":{"a":560000000,"b":510000000},"12":{"a":1590000000,"b":1375000000},"14":{"a":5600000000,"b":-1}},"/items/regal_sword":{"0":{"a":220800000,"b":197600000},"5":{"a":255000000,"b":-1},"6":{"a":265000000,"b":-1},"7":{"a":270000000,"b":220000000},"8":{"a":336000000,"b":290000000},"9":{"a":500000000,"b":-1},"10":{"a":570000000,"b":520000000},"11":{"a":900000000,"b":795000000},"12":{"a":1500000000,"b":1300000000},"13":{"a":2850000000,"b":2450000000},"14":{"a":6250000000,"b":-1}},"/items/rippling_trident":{"0":{"a":209600000,"b":200000000},"1":{"a":212000000,"b":-1},"5":{"a":224000000,"b":196000000},"6":{"a":245000000,"b":-1},"7":{"a":245000000,"b":-1},"8":{"a":295000000,"b":-1},"10":{"a":500000000,"b":-1},"11":{"a":870000000,"b":780000000},"12":{"a":1425000000,"b":-1},"13":{"a":2600000000,"b":2320000000},"14":{"a":5100000000,"b":-1}},"/items/sundering_crossbow":{"0":{"a":239200000,"b":219200000},"5":{"a":265000000,"b":236000000},"6":{"a":295000000,"b":-1},"7":{"a":270000000,"b":236000000},"8":{"a":330000000,"b":306000000},"10":{"a":540000000,"b":510000000},"11":{"a":-1,"b":795000000},"12":{"a":1500000000,"b":1325000000},"13":{"a":2800000000,"b":2550000000},"14":{"a":5200000000,"b":-1}},"/items/taurus_slasher":{"0":{"a":-1,"b":150000000},"7":{"a":600000000,"b":-1},"10":{"a":1425000000,"b":725000000},"14":{"a":-1,"b":6000000000}}}
+  raw: {"/items/philosophers_mirror":{"0":{"a":592000000,"b":576000000}},"/items/talisman_belt":{"5":{"a":306000000,"b":300000000},"0":{"a":154800000,"b":140000000}},"/items/dragon_belt":{"5":{"a":600000000,"b":110000000},"0":{"a":454400000,"b":408000000}},"/items/orions_belt":{"5":{"a":1710000000,"b":855000000},"10":{"a":5600000000,"b":1530000000},"0":{"a":-1,"b":756000000}},"/items/blazing_trident":{"0":{"a":214400000,"b":198400000},"5":{"a":224000000,"b":-1},"7":{"a":250000000,"b":228000000},"8":{"a":336000000,"b":-1},"10":{"a":500000000,"b":480000000},"12":{"a":1400000000,"b":1300000000},"13":{"a":2650000000,"b":2500000000},"14":{"a":4800000000,"b":-1}},"/items/blooming_trident":{"0":{"a":232000000,"b":208800000},"5":{"a":250000000,"b":-1},"6":{"a":270000000,"b":-1},"7":{"a":290000000,"b":240000000},"8":{"a":342000000,"b":300000000},"10":{"a":550000000,"b":510000000},"11":{"a":870000000,"b":765000000},"12":{"a":1450000000,"b":-1},"13":{"a":2700000000,"b":2600000000}},"/items/chaotic_flail":{"0":{"a":244000000,"b":232000000},"5":{"a":275000000,"b":-1},"7":{"a":285000000,"b":260000000},"8":{"a":330000000,"b":-1},"10":{"a":612500000,"b":520000000},"12":{"a":1450000000,"b":1350000000},"13":{"a":-1,"b":2650000000},"14":{"a":5000000000,"b":4400000000}},"/items/cursed_bow":{"0":{"a":240000000,"b":224000000},"5":{"a":265000000,"b":-1},"6":{"a":285000000,"b":-1},"7":{"a":255000000,"b":224000000},"8":{"a":376000000,"b":312000000},"10":{"a":580000000,"b":510000000},"11":{"a":940000000,"b":-1},"12":{"a":1530000000,"b":1300000000},"13":{"a":-1,"b":2750000000},"14":{"a":5200000000,"b":-1}},"/items/furious_spear":{"0":{"a":230400000,"b":-1},"5":{"a":245000000,"b":-1},"6":{"a":265000000,"b":-1},"7":{"a":260000000,"b":236000000},"8":{"a":392000000,"b":-1},"10":{"a":520000000,"b":-1},"11":{"a":920000000,"b":590000000},"12":{"a":1375000000,"b":-1},"13":{"a":2600000000,"b":2550000000},"14":{"a":4800000000,"b":-1}},"/items/griffin_bulwark":{"0":{"a":266000000,"b":248000000},"5":{"a":285000000,"b":236000000},"6":{"a":312000000,"b":-1},"7":{"a":324000000,"b":285000000},"8":{"a":368000000,"b":318000000},"10":{"a":560000000,"b":510000000},"12":{"a":1590000000,"b":1375000000},"14":{"a":5600000000,"b":-1}},"/items/regal_sword":{"0":{"a":220800000,"b":197600000},"5":{"a":255000000,"b":-1},"6":{"a":265000000,"b":-1},"7":{"a":270000000,"b":220000000},"8":{"a":336000000,"b":290000000},"9":{"a":500000000,"b":-1},"10":{"a":570000000,"b":520000000},"11":{"a":900000000,"b":795000000},"12":{"a":1500000000,"b":1300000000},"13":{"a":2850000000,"b":2450000000},"14":{"a":6250000000,"b":-1}},"/items/rippling_trident":{"0":{"a":209600000,"b":200000000},"1":{"a":212000000,"b":-1},"5":{"a":224000000,"b":196000000},"6":{"a":245000000,"b":-1},"7":{"a":245000000,"b":-1},"8":{"a":295000000,"b":-1},"10":{"a":500000000,"b":-1},"11":{"a":870000000,"b":780000000},"12":{"a":1425000000,"b":-1},"13":{"a":2600000000,"b":2320000000},"14":{"a":5100000000,"b":-1}},"/items/sundering_crossbow":{"0":{"a":239200000,"b":219200000},"5":{"a":265000000,"b":236000000},"6":{"a":295000000,"b":-1},"7":{"a":270000000,"b":236000000},"8":{"a":330000000,"b":306000000},"10":{"a":540000000,"b":510000000},"11":{"a":-1,"b":795000000},"12":{"a":1500000000,"b":1325000000},"13":{"a":2800000000,"b":2550000000},"14":{"a":5200000000,"b":-1}},"/items/taurus_slasher":{"0":{"a":-1,"b":150000000},"7":{"a":600000000,"b":-1},"10":{"a":1425000000,"b":725000000},"14":{"a":-1,"b":6000000000}},"/items/magicians_hat":{"7":{"a":96000000,"b":85500000},"12":{"a":1020000000,"b":795000000},"9":{"a":200000000,"b":-1},"11":{"a":-1,"b":448000000},"5":{"a":81000000,"b":68750000},"8":{"a":125000000,"b":-1},"2":{"a":81000000,"b":-1},"14":{"a":3760000000,"b":-1},"0":{"a":71000000,"b":67500000},"10":{"a":260000000,"b":240000000},"13":{"a":1680000000,"b":-1}},"/items/royal_fire_robe_top":{"7":{"a":108000000,"b":96000000},"12":{"a":1040000000,"b":920000000},"5":{"a":-1,"b":76500000},"14":{"a":4080000000,"b":-1},"0":{"a":71500000,"b":69250000},"6":{"a":92000000,"b":-1},"10":{"a":318000000,"b":306000000},"13":{"a":2040000000,"b":1800000000}},"/items/royal_fire_robe_bottoms":{"7":{"a":87000000,"b":76500000},"12":{"a":920000000,"b":-1},"11":{"a":662500000,"b":-1},"5":{"a":65000000,"b":53000000},"8":{"a":125000000,"b":-1},"0":{"a":61500000,"b":56800000},"6":{"a":76500000,"b":-1},"10":{"a":300000000,"b":280000000},"13":{"a":2120000000,"b":-1}},"/items/royal_water_robe_top":{"7":{"a":106000000,"b":94000000},"12":{"a":1020000000,"b":-1},"8":{"a":142500000,"b":-1},"0":{"a":74500000,"b":63250000},"6":{"a":90000000,"b":-1},"10":{"a":312000000,"b":275000000},"13":{"a":2240000000,"b":1880000000}},"/items/royal_water_robe_bottoms":{"7":{"a":84000000,"b":-1},"12":{"a":920000000,"b":-1},"8":{"a":122500000,"b":-1},"5":{"a":79500000,"b":-1},"2":{"a":61250000,"b":-1},"14":{"a":4900000000,"b":-1},"0":{"a":62000000,"b":55600000},"6":{"a":81000000,"b":-1},"10":{"a":295000000,"b":260000000},"13":{"a":2080000000,"b":-1}},"/items/royal_nature_robe_top":{"7":{"a":106000000,"b":96000000},"12":{"a":1020000000,"b":900000000},"11":{"a":650000000,"b":-1},"5":{"a":82500000,"b":-1},"8":{"a":150000000,"b":-1},"14":{"a":5200000000,"b":-1},"0":{"a":71750000,"b":61500000},"6":{"a":-1,"b":81000000},"10":{"a":336000000,"b":290000000},"13":{"a":-1,"b":1920000000}},"/items/royal_nature_robe_bottoms":{"7":{"a":88500000,"b":84000000},"12":{"a":940000000,"b":840000000},"3":{"a":70000000,"b":-1},"11":{"a":637500000,"b":510000000},"5":{"a":63750000,"b":-1},"8":{"a":137500000,"b":-1},"0":{"a":63000000,"b":56200000},"6":{"a":82500000,"b":-1},"10":{"a":300000000,"b":255000000},"13":{"a":1960000000,"b":-1}},"/items/chrono_gloves":{"12":{"a":118000000,"b":100000000},"7":{"a":12500000,"b":12250000},"5":{"a":6625000,"b":-1},"16":{"a":2800000000,"b":-1},"10":{"a":44800000,"b":40000000},"2":{"a":5900000,"b":-1},"8":{"a":22000000,"b":-1},"0":{"a":5560000,"b":5040000},"15":{"a":1350000000,"b":-1},"14":{"a":400000000,"b":208000000},"11":{"a":87000000,"b":-1},"6":{"a":12000000,"b":-1},"13":{"a":265000000,"b":-1}},"/items/pathseeker_boots":{"7":{"a":94000000,"b":75000000},"12":{"a":765000000,"b":687500000},"9":{"a":232000000,"b":-1},"8":{"a":122500000,"b":-1},"5":{"a":-1,"b":70000000},"15":{"a":4720000000,"b":-1},"14":{"a":3760000000,"b":-1},"0":{"a":76800000,"b":70000000},"6":{"a":87000000,"b":-1},"10":{"a":232000000,"b":208000000},"13":{"a":1740000000,"b":-1}},"/items/bishops_codex":{"7":{"a":94000000,"b":81000000},"12":{"a":765000000,"b":-1},"9":{"a":192000000,"b":-1},"11":{"a":432000000,"b":-1},"5":{"a":75000000,"b":70000000},"14":{"a":3120000000,"b":-1},"0":{"a":78300000,"b":70500000},"6":{"a":96000000,"b":-1},"10":{"a":245000000,"b":232000000},"13":{"a":1740000000,"b":1400000000}},"/items/guzzling_pouch":{"7":{"a":490000000,"b":440000000},"12":{"a":2750000000,"b":-1},"9":{"a":855000000,"b":725000000},"11":{"a":1680000000,"b":-1},"5":{"a":368000000,"b":330000000},"0":{"a":-1,"b":325200000},"6":{"a":416000000,"b":368000000},"10":{"a":1020000000,"b":1000000000},"8":{"a":590000000,"b":-1}},"/items/acrobatic_hood":{"7":{"a":82500000,"b":75000000},"12":{"a":920000000,"b":810000000},"8":{"a":110000000,"b":-1},"5":{"a":72500000,"b":-1},"2":{"a":73750000,"b":-1},"14":{"a":3840000000,"b":-1},"0":{"a":61500000,"b":55400000},"6":{"a":79500000,"b":-1},"10":{"a":245000000,"b":220000000},"13":{"a":1740000000,"b":-1}},"/items/marksman_bracers":{"7":{"a":92000000,"b":88500000},"12":{"a":780000000,"b":737500000},"11":{"a":560000000,"b":-1},"8":{"a":122500000,"b":-1},"14":{"a":2950000000,"b":-1},"0":{"a":77100000,"b":69500000},"6":{"a":88500000,"b":-1},"10":{"a":245000000,"b":236000000},"13":{"a":1500000000,"b":-1}},"/items/maelstrom_plate_body":{"7":{"a":104000000,"b":96000000},"12":{"a":885000000,"b":750000000},"11":{"a":687500000,"b":408000000},"5":{"a":88500000,"b":73750000},"0":{"a":79500000,"b":70500000},"6":{"a":98000000,"b":-1},"10":{"a":285000000,"b":255000000},"13":{"a":1680000000,"b":1450000000}},"/items/maelstrom_plate_legs":{"7":{"a":90000000,"b":75000000},"12":{"a":795000000,"b":780000000},"9":{"a":245000000,"b":-1},"11":{"a":600000000,"b":-1},"5":{"a":71250000,"b":62500000},"8":{"a":125000000,"b":-1},"1":{"a":68750000,"b":-1},"0":{"a":60500000,"b":57200000},"6":{"a":81000000,"b":68750000},"10":{"a":260000000,"b":212000000},"13":{"a":1710000000,"b":-1}},"/items/kraken_tunic":{"7":{"a":100000000,"b":96000000},"12":{"a":1040000000,"b":-1},"8":{"a":156000000,"b":-1},"5":{"a":85500000,"b":-1},"1":{"a":94000000,"b":-1},"0":{"a":78600000,"b":70250000},"6":{"a":96000000,"b":-1},"10":{"a":318000000,"b":285000000},"13":{"a":1840000000,"b":1800000000}},"/items/kraken_chaps":{"7":{"a":92000000,"b":81000000},"12":{"a":920000000,"b":885000000},"3":{"a":68750000,"b":-1},"11":{"a":500000000,"b":-1},"5":{"a":73750000,"b":-1},"8":{"a":116000000,"b":-1},"14":{"a":4640000000,"b":-1},"0":{"a":66000000,"b":60000000},"6":{"a":82500000,"b":-1},"10":{"a":270000000,"b":250000000},"13":{"a":1740000000,"b":1650000000}},"/items/radiant_hat":{"3":{"a":765000,"b":-1},"4":{"a":3180000,"b":-1},"2":{"a":810000,"b":-1},"0":{"a":414400,"b":-1},"6":{"a":4720000,"b":-1},"5":{"a":2500000,"b":-1}},"/items/flaming_robe_top":{"7":{"a":1225000,"b":-1},"8":{"a":2320000,"b":-1},"3":{"a":360000,"b":-1},"4":{"a":408000,"b":-1},"5":{"a":285000,"b":-1},"2":{"a":250000,"b":-1},"1":{"a":270000,"b":-1},"0":{"a":260000,"b":231200},"6":{"a":700000,"b":-1},"10":{"a":4640000,"b":3760000},"13":{"a":59000000,"b":-1}},"/items/flaming_robe_bottoms":{"7":{"a":1020000,"b":-1},"9":{"a":4400000,"b":-1},"3":{"a":306000,"b":-1},"10":{"a":6875000,"b":5700000},"0":{"a":207200,"b":178800},"5":{"a":384000,"b":-1},"2":{"a":300000,"b":-1}},"/items/sorcerer_boots":{"7":{"a":1325000,"b":1160000},"12":{"a":20800000,"b":18000000},"9":{"a":5300000,"b":-1},"3":{"a":520000,"b":-1},"5":{"a":490000,"b":-1},"15":{"a":159000000,"b":-1},"1":{"a":675000,"b":-1},"14":{"a":79500000,"b":67500000},"0":{"a":544000,"b":516000},"6":{"a":810000,"b":-1},"10":{"a":6500000,"b":5500000},"13":{"a":45600000,"b":-1}}}
 };
 
 // Exact MWI Enhancement Bonus Table (+0 to +20, Pouches receive 1x bonus)
@@ -1230,23 +1251,29 @@ function getLiveOrion5Price() {
   return p0 || 1710000000;
 }
 
-// Exact recursive Philosopher's Mirror + Market Swap (4% tax) upgrade cost calculator for ANY weapon!
-// Always prices using the base (non-refined Lv.95) weapon's liquid market prices (since ★ refined weapons track base price delta).
-// - Swap (N -> N+1): Buy(N+1) - Sell(N) * 0.96 (4% MWI market tax)
-// - Mirror (N -> N+1): keep owned +N, obtain +(N-1) at optimal recursive cost MinGet(N-1) + 1 Philosopher's Mirror
-//   where MinGet(k) = min(Buy(k), MinGet(k-1) + MinGet(k-2) + Mirror)
-//   Example: 13->14 = +12 + Mirror; 14->15 = +13 + Mirror; 15->16 = min(+14, +13 + +12 + Mirror) + Mirror!
-function calcWeaponUpgradeCost(itemId, fromEnh) {
-  const toEnh = Math.min(20, fromEnh + 1);
+// Exact recursive Philosopher's Mirror + Market Swap (4% tax) multi-step upgrade cost calculator for ANY gear!
+// Supports arbitrary fromEnh -> toEnh (e.g. +12->+13, +12->+14 via +13+Mirror keeping owned +12, +14->+16 via +13×2 + +12 + Mirror×3).
+// Always prices using the base (non-refined) gear's liquid market prices (since ★ refined gear tracks base price delta).
+function calcGearUpgradeCost(itemId, fromEnh, toEnh) {
+  toEnh = Math.min(20, toEnh);
   if (!itemId || toEnh <= fromEnh) return null;
   const baseId = itemId.endsWith('_refined') ? itemId.replace(/_refined$/, '') : itemId;
   const TAX = 0.04;
   const mirrorPrice = getEnhMarketPrice('philosophers_mirror', 0) || 592000000;
 
-  // Recursive DP: minimum cost to OBTAIN the base weapon at enhancement level k (0..toEnh)
+  // Helper: get buy price for direct purchase of +k (in ask/mid mode, avoid lowball Bid-only entries on +14+!)
+  function getDirectBuyPrice(k) {
+    const it = getEnhMarketEntry(baseId, k);
+    if (!it) return 0;
+    const a = it.a > 0 ? it.a : 0;
+    if (k >= 14 && state.priceMode !== 'bid') return a;
+    return getEnhMarketPrice(baseId, k);
+  }
+
+  // Recursive DP: minimum cost to OBTAIN the base gear at enhancement level k (0..toEnh)
   const minGet = [];
   for (let k = 0; k <= toEnh; k++) {
-    const directBuy = getEnhMarketPrice(baseId, k);
+    const directBuy = getDirectBuyPrice(k);
     let best = (directBuy > 0)
       ? { cost: directBuy, buys: { [k]: 1 }, mirrors: 0 }
       : { cost: Infinity, buys: {}, mirrors: 0 };
@@ -1269,7 +1296,13 @@ function calcWeaponUpgradeCost(itemId, fromEnh) {
     minGet[k] = best;
   }
 
-  function fmtPlan(buys, mirrors) {
+  function mergeBuys(a, b) {
+    const out = { ...a };
+    for (const [k, v] of Object.entries(b)) out[k] = (out[k] || 0) + v;
+    return out;
+  }
+
+  function fmtMirPlan(buys, mirrors) {
     const parts = Object.entries(buys)
       .sort((a, b) => Number(b[0]) - Number(a[0]))
       .map(([e, cnt]) => cnt > 1 ? `+${e}×${cnt}` : `+${e}`);
@@ -1278,35 +1311,79 @@ function calcWeaponUpgradeCost(itemId, fromEnh) {
   }
 
   const baseTag = itemId.endsWith('_refined') ? '原版' : '';
-  let bestOpt = null;
 
-  // Option 1: Direct Market Swap (sell owned fromEnh after 4% tax, buy toEnh)
-  const buyTo = getEnhMarketPrice(baseId, toEnh);
-  const sellFrom = getEnhMarketPrice(baseId, fromEnh);
-  if (buyTo > 0 && sellFrom > 0) {
-    const swapCost = Math.max(0, buyTo - sellFrom * (1 - TAX));
-    bestOpt = {
-      cost: swapCost,
-      method: 'swap',
-      label: `${baseTag}賣+${fromEnh}買+${toEnh}(含4%稅)`
-    };
-  }
+  // Multi-step DP from owned fromEnh -> toEnh:
+  // Supports: (1) Direct swap e->t (4% tax), (2) Mirror +1 (keep e as higher, buy e-1 + Mirror),
+  // (3) Mirror +2 (keep e as lower, buy e+1 + Mirror, e.g. owned +12 -> +14 via +13 + Mirror with 0 tax!).
+  const dp = {};
+  dp[fromEnh] = { cost: 0, swaps: [], buys: {}, mirrors: 0 };
 
-  // Option 2: Mirror Upgrade (keep owned fromEnh + obtain fromEnh-1 + 1 Philosopher's Mirror)
-  if (fromEnh >= 1 && isFinite(minGet[fromEnh - 1].cost)) {
-    const mat = minGet[fromEnh - 1];
-    const mirCost = mat.cost + mirrorPrice;
-    const planStr = fmtPlan(mat.buys, mat.mirrors + 1);
-    if (!bestOpt || mirCost < bestOpt.cost) {
-      bestOpt = {
-        cost: mirCost,
-        method: 'mirror',
-        label: `${baseTag}鏡合：${planStr}`
-      };
+  for (let e = fromEnh; e < toEnh; e++) {
+    const cur = dp[e];
+    if (!cur || !isFinite(cur.cost)) continue;
+
+    // 1. Direct Market Swap e -> t (t = e+1 .. toEnh)
+    const sellE = getEnhMarketPrice(baseId, e);
+    if (sellE > 0) {
+      for (let t = e + 1; t <= toEnh; t++) {
+        const buyT = getDirectBuyPrice(t);
+        if (buyT > 0 && buyT > sellE) {
+          const c = cur.cost + (buyT - sellE * (1 - TAX));
+          if (!dp[t] || c < dp[t].cost) {
+            dp[t] = {
+              cost: c,
+              swaps: [...cur.swaps, `賣+${e}買+${t}(含4%稅)`],
+              buys: { ...cur.buys },
+              mirrors: cur.mirrors
+            };
+          }
+        }
+      }
+    }
+
+    // 2. Mirror +1: keep owned +e, obtain +(e-1) + 1 Mirror -> +(e+1)
+    if (e >= 1 && e + 1 <= toEnh && isFinite(minGet[e - 1].cost)) {
+      const mat = minGet[e - 1];
+      const c = cur.cost + mat.cost + mirrorPrice;
+      if (!dp[e + 1] || c < dp[e + 1].cost) {
+        dp[e + 1] = {
+          cost: c,
+          swaps: [...cur.swaps],
+          buys: mergeBuys(cur.buys, mat.buys),
+          mirrors: cur.mirrors + mat.mirrors + 1
+        };
+      }
+    }
+
+    // 3. Mirror +2: keep owned +e as lower piece, obtain +(e+1) + 1 Mirror -> +(e+2)
+    if (e + 2 <= toEnh && isFinite(minGet[e + 1].cost)) {
+      const mat = minGet[e + 1];
+      const c = cur.cost + mat.cost + mirrorPrice;
+      if (!dp[e + 2] || c < dp[e + 2].cost) {
+        dp[e + 2] = {
+          cost: c,
+          swaps: [...cur.swaps],
+          buys: mergeBuys(cur.buys, mat.buys),
+          mirrors: cur.mirrors + mat.mirrors + 1
+        };
+      }
     }
   }
 
-  return bestOpt;
+  const best = dp[toEnh];
+  if (!best || !isFinite(best.cost)) return null;
+  const labelParts = [];
+  if (best.swaps.length) labelParts.push(best.swaps.join(' → '));
+  if (best.mirrors > 0) labelParts.push(`鏡合：${fmtMirPlan(best.buys, best.mirrors)}`);
+  return {
+    cost: best.cost,
+    method: best.mirrors > 0 ? 'mirror' : 'swap',
+    label: `${baseTag}${labelParts.join(' ＋ ')}`
+  };
+}
+
+function calcWeaponUpgradeCost(itemId, fromEnh) {
+  return calcGearUpgradeCost(itemId, fromEnh, Math.min(20, fromEnh + 1));
 }
 
 async function fetchLiveMarket() {
@@ -1523,8 +1600,8 @@ function estimateCostToGoal(lines, stars, goal, costs) {
       // Probability G6 hits good (>=80) AND >=2 other lines hit good (~22% -> ~4.5 focus orbs)
       const pGoodRoll = Math.max(0.14, foc.pSingleAny * (foc.pAtLeast2 || 0.45));
       const costFocus = (1 / pGoodRoll) * cFoc;
-      // Check if G6 is already on a bad stat but we have 3 good stats on G1-G5 -> Exchange (~3.5 orbs)
-      const costExchange = (info.goodCount >= 3 && !g6Good) ? (3.5 * cExch) : Infinity;
+      // Check if G6 is already on a bad stat but we have 3 good stats on G1-G5 -> Exchange (4.0 orbs = 1/4)
+      const costExchange = (info.goodCount >= 3 && !g6Good) ? (4.0 * cExch) : Infinity;
       cost += Math.min(costFocus, costExchange);
     } else if (hasG5 && info.goodCount >= 3 && active.some(l => l.grade === 5 && getEffWeight(l.id) >= 90)) {
       // Option 1: Attune G5 -> G6 (6.67 orbs) vs Option 2: Reforge for G6 + Focus
@@ -1549,7 +1626,7 @@ function estimateCostToGoal(lines, stars, goal, costs) {
     const desiredSpCount = ['sp_echo','sp_punish','sp_shred'].filter(id => !state.ownedSpecials.includes(id)).length || 1;
     const pSpPer4 = 1 - Math.pow(1 - (desiredSpCount * 0.1) / TOTAL_BASE_WEIGHT, 4);
     const fishCost = (1 / pSpPer4) * cResh;
-    const routeB = cBind + (1 / (1 - Math.pow(62/63, 3))) * cRef + 3.5 * cExch + cBind;
+    const routeB = cBind + (1 / (1 - Math.pow(62/63, 3))) * cRef + 4.0 * cExch + cBind;
     const finish3 = 6 * cRef + 4 * cFoc;
     return cost + fishCost + routeB + finish3;
   }
@@ -1564,14 +1641,14 @@ function estimateCostToGoal(lines, stars, goal, costs) {
   // Special is G1..G5: check if another line ALREADY has G6!
   const otherHasG6 = active.some(l => l.id !== valSp.id && l.grade === 6);
   if (otherHasG6) {
-    // Free unlock if locked + Exchange (~3.5 orbs) + Re-lock + finish3
-    return cost + 3.5 * cExch + cBind + finish3;
+    // Free unlock if locked + Exchange (4.0 orbs = 1/4) + Re-lock + finish3
+    return cost + 4.0 * cExch + cBind + finish3;
   }
 
   // Compare Route A (Attune) vs Route B (Lock + Reforge G6 + Unlock + Exchange + Re-lock)
   const steps = 6 - valSp.grade;
   const routeA = (steps / 0.15) * cAtt + (valSp.locked ? 0 : cBind);
-  const routeB = (valSp.locked ? 0 : cBind) + (1 / (1 - Math.pow(62/63, 3))) * cRef + 3.5 * cExch + cBind;
+  const routeB = (valSp.locked ? 0 : cBind) + (1 / (1 - Math.pow(62/63, 3))) * cRef + 4.0 * cExch + cBind;
   return cost + Math.min(routeA, routeB) + finish3;
 }
 
@@ -1645,13 +1722,13 @@ function buildRecommendations(costs) {
       actions.push({
         key: 'exch_sp',
         name: `🔀 ${unlockTip}置換靈珠把 G6 轉給「${valSp.affix.name}」`,
-        unit: cExch, tries: '約 3.5 顆', total: 3.5 * cExch, priority: 0,
-        note: '石頭上已經有 G6 了！直接用置換甩到 ✦ 頭上最省錢，中了立刻鎖死！'
+        unit: cExch, tries: '約 4.0 顆', total: 4.0 * cExch, priority: 0,
+        note: '石頭上已經有 G6 了！直接用置換甩到 ✦ 頭上最省錢（4 格中目標 25% = 期望 4 顆），中了立刻鎖死！'
       });
     } else if (valSp.grade < 6) {
       const steps = 6 - valSp.grade;
       const routeATotal = (steps / 0.15) * cAtt + (valSp.locked ? 0 : cBind);
-      const routeBTotal = (valSp.locked ? 0 : cBind) + 21.33 * cRef + 3.5 * cExch + cBind;
+      const routeBTotal = (valSp.locked ? 0 : cBind) + 21.34 * cRef + 4.0 * cExch + cBind;
 
       actions.push({
         key: 'route_b',
@@ -1659,7 +1736,7 @@ function buildRecommendations(costs) {
           ? `💎 路線 B：重鑄洗另外 3 格出 G6（出後解鎖＋置換）`
           : `💎 路線 B：鎖定「${valSp.affix.name}」→ 重鑄出 G6 → 解鎖置換`,
         unit: valSp.locked ? cRef : cBind,
-        tries: valSp.locked ? '約 21.3 重鑄 + 3.5 置換' : '1鎖 + 21.3重鑄 + 3.5置換 + 1鎖',
+        tries: valSp.locked ? '約 21.3 重鑄 + 4.0 置換' : '1鎖 + 21.3重鑄 + 4.0置換 + 1鎖',
         total: routeBTotal,
         priority: routeBTotal <= routeATotal ? 0 : 2,
         note: `比調諧硬墊${routeBTotal < routeATotal ? '省下 ' + fmtGold(routeATotal - routeBTotal) : '貴 ' + fmtGold(routeBTotal - routeATotal)}！`
@@ -2108,7 +2185,7 @@ function renderPlannerTab(costs) {
   const cFoc = costs.focus_orb.eff;
 
   // Route A vs Route B table for G1..G5
-  const routeB = cBind + (1 / (1 - Math.pow(62/63, 3))) * cRef + 3.5 * cExch + cBind;
+  const routeB = cBind + (1 / (1 - Math.pow(62/63, 3))) * cRef + 4.0 * cExch + cBind;
   let rHtml = '';
   for (let g = 1; g <= 5; g++) {
     const steps = 6 - g;
@@ -3138,6 +3215,7 @@ const dpsState = {
   targets: 1,
   enemyHp: 10000,
   enemyRes: 0,
+  enemyEvasion: 0,
   upgradeCostYi: 5,
   A: makeFire30BPreset(),
   B: makeFire30BPreset()
@@ -3170,10 +3248,11 @@ function detectWeaponArchetype(cfg) {
   return { wepId, style, dt, isTwoHand, isBulwark, family };
 }
 
-function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0) {
+function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0, enemyEvasion = 0) {
   const arch = detectWeaponArchetype(cfg);
   const stats = {
     magicDamage: 0, rangedDamage: 0, stabDamage: 0, slashDamage: 0, smashDamage: 0, defensiveDamage: 0,
+    magicAccuracy: 0, rangedAccuracy: 0, stabAccuracy: 0, slashAccuracy: 0, smashAccuracy: 0,
     fireAmplify: 0, waterAmplify: 0, natureAmplify: 0, physicalAmplify: 0,
     abilityDamage: 0, autoAttackDamage: 0, castSpeed: 0, abilityHaste: 0, attackSpeed: 0,
     criticalRate: 0, criticalDamage: 0, firePenetration: 0, waterPenetration: 0, naturePenetration: 0, armorPenetration: 0,
@@ -3218,6 +3297,8 @@ function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0) {
         stats.firePenetration += val; stats.waterPenetration += val; stats.naturePenetration += val;
       } else if (ln.id === 'melee_dmg') {
         stats.stabDamage += val; stats.slashDamage += val; stats.smashDamage += val;
+      } else if (ln.id === 'melee_acc') {
+        stats.stabAccuracy += val; stats.slashAccuracy += val; stats.smashAccuracy += val;
       } else if (stats[stKey] !== undefined) {
         stats[stKey] += val;
       }
@@ -3277,6 +3358,7 @@ function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0) {
   const activeAbilities = (cfg.abilities || []).filter(a => a && a.id && DPS_ABILITIES[a.id]);
   let buffTimeFrac = 0;
   let damageRatioBoost = 0;
+  let accuracyRatioBoost = 0;
 
   for (const ab of activeAbilities) {
     const def = DPS_ABILITIES[ab.id];
@@ -3306,10 +3388,11 @@ function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0) {
       else if (bf.t === 'critical_rate')    stats.criticalRate += flatVal;
       else if (bf.t === 'critical_damage')  stats.criticalDamage += flatVal;
       else if (bf.t === 'damage')           damageRatioBoost += ratioVal;
+      else if (bf.t === 'accuracy' && ratioVal > 0) accuracyRatioBoost += ratioVal;
     }
   }
 
-  // 5. Core Max Damage by Combat Style (exact combatUnit.js formulas, including Bulwark + defensiveMaxDamage!)
+  // 5. Core Max Damage & Accuracy Rating by Combat Style (exact combatUnit.js formulas!)
   const defMaxDmg = (10 + effLevels.defense) * (1 + stats.defensiveDamage) * (1 + damageRatioBoost);
   const styleMaxDmg = {
     magic:  (10 + effLevels.magic)  * (1 + stats.magicDamage)  * (1 + damageRatioBoost),
@@ -3318,6 +3401,20 @@ function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0) {
     slash:  (10 + effLevels.melee)  * (1 + stats.slashDamage)  * (1 + damageRatioBoost),
     smash:  (10 + effLevels.melee)  * (1 + stats.smashDamage)  * (1 + damageRatioBoost) + (arch.isBulwark ? defMaxDmg : 0)
   };
+  const styleAccRating = {
+    magic:  (10 + effLevels.attack) * (1 + stats.magicAccuracy)  * (1 + accuracyRatioBoost),
+    ranged: (10 + effLevels.attack) * (1 + stats.rangedAccuracy) * (1 + accuracyRatioBoost),
+    stab:   (10 + effLevels.attack) * (1 + stats.stabAccuracy)   * (1 + accuracyRatioBoost),
+    slash:  (10 + effLevels.attack) * (1 + stats.slashAccuracy)  * (1 + accuracyRatioBoost),
+    smash:  (10 + effLevels.attack) * (1 + stats.smashAccuracy)  * (1 + accuracyRatioBoost)
+  };
+  function calcHitChance(style, bonusAccRatio = 0) {
+    if (enemyEvasion <= 0) return 1.0;
+    const acc = Math.max(1, (styleAccRating[style] ?? styleAccRating[arch.style]) * (1 + bonusAccRatio));
+    const a14 = Math.pow(acc, 1.4);
+    const e14 = Math.pow(enemyEvasion, 1.4);
+    return a14 / (a14 + e14);
+  }
   const critDmg = Math.max(0, stats.criticalDamage);
   const smiteMult = 1 + stats.smite * Math.min(1, enemyHp / 10000);
   const finisherMult = 1 + 0.5 * stats.finisher; // active below 50% HP -> ~50% uptime average
@@ -3330,11 +3427,12 @@ function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0) {
     return { amp: 1 + stats.fireAmplify, pen: stats.firePenetration };
   }
 
-  function expectedHitDmg(flat, ratio, style, dt, isAbility, ignoreAbDmg = false) {
+  function expectedHitDmg(flat, ratio, style, dt, isAbility, ignoreAbDmg = false, bonusAccRatio = 0) {
     const baseMax = styleMaxDmg[style] ?? styleMaxDmg[arch.style];
     const ep = getElemParams(dt);
-    // Ranged style natively gets +30% base crit chance (* hitChance, here hitChance=1 when ignoring enemy evasion)
-    const styleCrit = Math.max(0, Math.min(1, stats.criticalRate + (style === 'ranged' ? 0.30 : 0)));
+    const hitChance = calcHitChance(style, bonusAccRatio);
+    // Exact MWI formula: Ranged natively gets 0.3 * hitChance base crit rate
+    const styleCrit = Math.max(0, Math.min(1, stats.criticalRate + (style === 'ranged' ? 0.30 * hitChance : 0)));
     let minD = ep.amp * (1 + flat);
     let maxD = ep.amp * (ratio * baseMax + flat);
     if (!isAbility && stats.consistency > 0) {
@@ -3347,7 +3445,7 @@ function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0) {
     let dmg = (1 - styleCrit) * avgNoCrit + styleCrit * avgCrit;
     if (!isAbility) dmg *= (1 + stats.autoAttackDamage);
     else if (!ignoreAbDmg) dmg *= abDmgMult;
-    dmg *= smiteMult * finisherMult;
+    dmg *= smiteMult * finisherMult * hitChance;
     return dmg;
   }
 
@@ -3368,7 +3466,8 @@ function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0) {
 
     const flat = def.fl + (lv - 1) * def.flb;
     const ratio = def.ra + (lv - 1) * def.rab;
-    const hitPerTarget = expectedHitDmg(flat, ratio, def.style || arch.style, def.dt || arch.dt, true, false);
+    const bonusAcc = ab.id === 'steady_shot' ? 1.0 : 0;
+    const hitPerTarget = expectedHitDmg(flat, ratio, def.style || arch.style, def.dt || arch.dt, true, false, bonusAcc);
     const hitsTgt = def.aoe ? targets : 1;
     const directWithEcho = hitPerTarget * (1 + 0.5 * stats.echo);
     const dotPart = hitPerTarget * (def.dot || 0);
@@ -3411,9 +3510,11 @@ function computeSteadyDps(cfg, targets = 1, enemyHp = 10000, enemyRes = 0) {
     breakdown.push({ name: '🔥 烈焰灼燒特效', dps: blazeDps });
   }
 
-  const displayCritRate = Math.max(0, Math.min(1, stats.criticalRate + (arch.style === 'ranged' ? 0.30 : 0)));
+  const mainAccRating = styleAccRating[arch.style] ?? styleAccRating.magic;
+  const mainHitChance = calcHitChance(arch.style, 0);
+  const displayCritRate = Math.max(0, Math.min(1, stats.criticalRate + (arch.style === 'ranged' ? 0.30 * mainHitChance : 0)));
   return {
-    totalDps, breakdown, stats, arch, effLevels, styleMaxDmg, critRate: displayCritRate, critDmg, damageRatioBoost
+    totalDps, breakdown, stats, arch, effLevels, styleMaxDmg, mainAccRating, mainHitChance, critRate: displayCritRate, critDmg, damageRatioBoost
   };
 }
 
@@ -3426,6 +3527,9 @@ function dpsSelectEditSide(side) {
 
 window.dpsCopyAToB = function() {
   dpsState.B = cloneCfg(dpsState.A);
+  dpsState.lastQuickGroup = null;
+  dpsState.upgradeCostYi = 0;
+  document.getElementById('dpsUpgradeCostYi').value = 0;
   document.getElementById('dpsQuickNote').textContent = '✅ 已重置 B 組為 A 組目前配置。';
   renderDpsTab(computeCosts());
 };
@@ -3440,40 +3544,80 @@ window.dpsLoadPreset = function(key) {
 };
 
 window.dpsQuickTest = function(mode) {
-  const b = cloneCfg(dpsState.A);
+  const isGearEnh = (mode === 'wep_plus1' || mode === 'armor_all_plus1' || mode.startsWith('slot_plus1:'));
+  // Cumulative stacking when repeatedly clicking gear enhancement buttons; fresh reset from A when switching modes
+  const b = (isGearEnh && dpsState.lastQuickGroup === 'gear_enh')
+    ? cloneCfg(dpsState.B)
+    : cloneCfg(dpsState.A);
+  dpsState.lastQuickGroup = isGearEnh ? 'gear_enh' : mode;
+
   const costs = computeCosts();
   const cOrion5 = dpsState.A.eq.belt.id ? 0 : getLiveOrion5Price();
   let note = '';
   let estB = 5;
 
-  if (mode === 'wep_plus1') {
-    const curE = b.eq.main_hand.enh;
-    const nextE = Math.min(20, curE + 1);
-    b.eq.main_hand.enh = nextE;
-    const upg = calcWeaponUpgradeCost(b.eq.main_hand.id, curE);
-    if (upg && isFinite(upg.cost) && upg.cost > 0) {
-      estB = Math.round(upg.cost / 1e9 * 100) / 100;
-      note = `⚔️ B 組：主手武器 +${curE}→+${nextE}，最省路徑「${upg.label}」＝ 約 ${fmtGold(upg.cost)}（已自動填入花費）。`;
+  if (isGearEnh) {
+    const ALL_ENH_SLOTS = [
+      ['main_hand', '武器'],
+      ['head', '頭部'], ['body', '上衣'], ['legs', '褲子'],
+      ['hands', '手套'], ['feet', '鞋子'], ['off_hand', '副手'], ['pouch', '暴飲(袋子)']
+    ];
+    const ARMOR_ONLY = ['head', 'body', 'legs', 'hands', 'feet', 'off_hand', 'pouch'];
+    const incSlots = mode === 'armor_all_plus1'
+      ? ARMOR_ONLY
+      : [mode === 'wep_plus1' ? 'main_hand' : mode.split(':')[1]];
+
+    for (const sk of incSlots) {
+      const slot = b.eq[sk];
+      if (!slot || !slot.id) continue;
+      slot.enh = Math.min(20, (slot.enh || 0) + 1);
+    }
+
+    // Recompute exact multi-step upgrade cost across ALL slots where B.enh > A.enh
+    let totalCost = 0;
+    const details = [];
+    const missing = [];
+    for (const [slotKey, slotZh] of ALL_ENH_SLOTS) {
+      const aSlot = dpsState.A.eq[slotKey];
+      const bSlot = b.eq[slotKey];
+      if (!bSlot || !bSlot.id) continue;
+      const fromE = (aSlot && aSlot.id === bSlot.id) ? (aSlot.enh || 0) : 0;
+      const toE = bSlot.enh || 0;
+      if (toE <= fromE) continue;
+      const itemName = COMBAT_EQ_DB[bSlot.id]?.n || bSlot.id;
+      const upg = calcGearUpgradeCost(bSlot.id, fromE, toE);
+      if (upg && isFinite(upg.cost) && upg.cost > 0) {
+        totalCost += upg.cost;
+        details.push(`${slotZh}「${itemName}」+${fromE}→+${toE}（+${toE - fromE}）：<strong>${fmtGold(upg.cost)}</strong> <span style="opacity:.8">(${upg.label})</span>`);
+      } else {
+        missing.push(`${slotZh}「${itemName}」+${fromE}→+${toE}（市場無價）`);
+      }
+    }
+
+    if (details.length === 0 && missing.length === 0) {
+      estB = 0;
+      note = `⚠️ 對應部位目前未裝備物品或已達 +20。`;
     } else {
-      estB = 5;
-      note = `⚔️ B 組：主手武器 +${curE}→+${nextE}（市場無對應強化價差或原料價，暫以 5B 估計，可自行修改）。`;
+      estB = totalCost > 0 ? Math.round(totalCost / 1e9 * 100) / 100 : 0;
+      const title = `⚔️🛡️ B 組累計強化對比（共 ${details.length + missing.length} 個部位，可繼續連按疊加，按「↺ 歸零」重置）｜合計花費 <strong>${fmtGold(totalCost)}</strong>${missing.length ? '（另有缺價部位未計入）' : ''}：`;
+      note = `${title}<br/>` + [...details, ...missing].map(d => `• ${d}`).join('<br/>');
     }
   } else if (mode === 'g6_echo' || mode === 'g6_smite') {
     if (!b.eq.belt.id) { b.eq.belt = { id: 'orions_belt', enh: 5 }; }
     const spId = mode === 'g6_echo' ? 'sp_echo' : 'sp_punish';
     b.talismans[0] = [{ id: spId, g: 6 },{ id:'', g:1 },{ id:'', g:1 },{ id:'', g:1 }];
     const c4 = 6*costs.basic_talisman_core.eff + costs.advanced_talisman_core.eff + costs.expert_talisman_core.eff;
-    const fish = 35 * costs.reshaping_orb.eff;
-    const routeB = 2*costs.binding_orb.eff + 21.33*costs.reforging_orb.eff + 3.5*costs.exchange_orb.eff;
+    const fish = 26.05 * costs.reshaping_orb.eff;
+    const routeB = 2*costs.binding_orb.eff + 21.34*costs.reforging_orb.eff + 4.0*costs.exchange_orb.eff;
     estB = Math.round((cOrion5 + c4 + fish + routeB) / 1e9 * 100) / 100;
-    note = `🌟 B 組：裝上獵戶腰帶+5 ＋ 單條「G6 ${AFFIX_MAP[spId].name}」（不含另外 3 條普通詞條，純測單一 G6 特殊詞條的威力！）。`;
+    note = `🌟 B 組：裝上獵戶腰帶+5 ＋ 單條「G6 ${AFFIX_MAP[spId].name}」（4選1✦期望 26.1重塑 + 路線B 2鎖/21.3重鑄/4置換，不含另外 3 條普通詞條）。`;
   } else if (mode === 'g1_echo' || mode === 'g1_smite') {
     if (!b.eq.belt.id) { b.eq.belt = { id: 'orions_belt', enh: 5 }; }
     const spId = mode === 'g1_echo' ? 'sp_echo' : 'sp_punish';
     b.talismans[0] = [{ id: spId, g: 1 },{ id:'', g:1 },{ id:'', g:1 },{ id:'', g:1 }];
     const c4 = 6*costs.basic_talisman_core.eff + costs.advanced_talisman_core.eff + costs.expert_talisman_core.eff;
-    estB = Math.round((cOrion5 + c4 + 26 * costs.reshaping_orb.eff) / 1e9 * 100) / 100;
-    note = `✨ B 組：裝上獵戶腰帶+5 ＋ 單條「G1 ${AFFIX_MAP[spId].name}」（純重塑平價撈出版本）。`;
+    estB = Math.round((cOrion5 + c4 + 26.05 * costs.reshaping_orb.eff) / 1e9 * 100) / 100;
+    note = `✨ B 組：裝上獵戶腰帶+5 ＋ 單條「G1 ${AFFIX_MAP[spId].name}」（4選1✦純重塑期望 26.1 顆；若要指定單一✦需約 103.1 顆）。`;
   } else if (mode === 'mid_1' || mode === 'mid_3') {
     if (!b.eq.belt.id) { b.eq.belt = { id: 'orions_belt', enh: 5 }; }
     const fam = detectWeaponArchetype(dpsState.A).family;
@@ -3499,11 +3643,11 @@ window.dpsQuickTest = function(mode) {
       b.talismans[1] = cloneCfg(sets[1]);
       b.talismans[2] = cloneCfg(sets[2]);
     }
-    const perStone = 6*costs.basic_talisman_core.eff + costs.advanced_talisman_core.eff + costs.expert_talisman_core.eff + 10*costs.reshaping_orb.eff + 3*costs.focus_orb.eff;
+    const perStone = 6*costs.basic_talisman_core.eff + costs.advanced_talisman_core.eff + costs.expert_talisman_core.eff + 9.56*costs.reshaping_orb.eff + 5.40*costs.focus_orb.eff;
     const cnt = mode === 'mid_3' ? 3 : 1;
     estB = Math.round((cOrion5 + cnt * perStone) / 1e9 * 100) / 100;
     const famZh = fam === 'ranged' ? '遠程' : (fam === 'melee' ? '近戰' : '法師');
-    note = `💎 B 組：裝上獵戶腰帶+5 ＋ ${cnt} 顆「${famZh}寫實平均中階石」（10重塑+3專注：G4+G3+G2 三有效 ＋ 1 廢條）。`;
+    note = `💎 B 組：裝上獵戶腰帶+5 ＋ ${cnt} 顆「${famZh}寫實中階石」（精算 k=8：9.6重塑出G4+G3 ＋ 5.4專注確保G4/G3不歪且≥3有效）。`;
   } else if (mode === 'from_tab1') {
     if (!b.eq.belt.id) { b.eq.belt = { id: 'orions_belt', enh: 5 }; }
     b.talismans[0] = state.current.slice(0, state.stars).map(l => ({ id: l.id, g: l.grade }));
@@ -3514,7 +3658,7 @@ window.dpsQuickTest = function(mode) {
   dpsState.B = b;
   dpsState.upgradeCostYi = estB;
   document.getElementById('dpsUpgradeCostYi').value = estB;
-  document.getElementById('dpsQuickNote').textContent = note;
+  document.getElementById('dpsQuickNote').innerHTML = note;
   renderDpsTab(costs);
 };
 
@@ -3585,6 +3729,9 @@ window.dpsImportFromJson = function() {
 
     dpsState.A = cloneCfg(cfg);
     dpsState.B = cloneCfg(cfg);
+    dpsState.lastQuickGroup = null;
+    dpsState.upgradeCostYi = 0;
+    document.getElementById('dpsUpgradeCostYi').value = 0;
     msgEl.style.color = 'var(--green)';
     msgEl.textContent = `✅ 匯入成功！（魔法 Lv.${cfg.levels.magic}，武器：${COMBAT_EQ_DB[cfg.eq.main_hand.id]?.n || '無'} +${cfg.eq.main_hand.enh}）`;
     renderDpsTab(computeCosts());
@@ -3749,8 +3896,9 @@ function renderDpsOutputs(costs) {
   const t = dpsState.targets;
   const hp = dpsState.enemyHp;
   const res = dpsState.enemyRes;
-  const resA = computeSteadyDps(dpsState.A, t, hp, res);
-  const resB = computeSteadyDps(dpsState.B, t, hp, res);
+  const eva = dpsState.enemyEvasion || 0;
+  const resA = computeSteadyDps(dpsState.A, t, hp, res, eva);
+  const resB = computeSteadyDps(dpsState.B, t, hp, res, eva);
 
   const diff = resB.totalDps - resA.totalDps;
   const pct = resA.totalDps > 0 ? (diff / resA.totalDps) * 100 : 0;
@@ -3793,6 +3941,7 @@ function renderDpsOutputs(costs) {
 
   const statRows = [
     [lvLabel, resA.effLevels[lvKey].toFixed(1), resB.effLevels[lvKey].toFixed(1), (resB.effLevels[lvKey]-resA.effLevels[lvKey]).toFixed(1)],
+    ['精準評分 / 實戰命中率', `${resA.mainAccRating.toFixed(0)} (${(resA.mainHitChance*100).toFixed(2)}%)`, `${resB.mainAccRating.toFixed(0)} (${(resB.mainHitChance*100).toFixed(2)}%)`, `${(resB.mainHitChance-resA.mainHitChance)>=0?'+':''}${((resB.mainHitChance-resA.mainHitChance)*100).toFixed(2)}%`],
     [dmgLabel, (resA.stats[dmgKey]*100).toFixed(1)+'%', (resB.stats[dmgKey]*100).toFixed(1)+'%', ((resB.stats[dmgKey]-resA.stats[dmgKey])*100).toFixed(1)+'%'],
     [ampLabel, (resA.stats[ampKey]*100).toFixed(1)+'%', (resB.stats[ampKey]*100).toFixed(1)+'%', ((resB.stats[ampKey]-resA.stats[ampKey])*100).toFixed(1)+'%'],
     ['技能傷害 / 自動攻擊傷', `${(resA.stats.abilityDamage*100).toFixed(1)}% / ${(resA.stats.autoAttackDamage*100).toFixed(1)}%`, `${(resB.stats.abilityDamage*100).toFixed(1)}% / ${(resB.stats.autoAttackDamage*100).toFixed(1)}%`, '—'],
@@ -3813,12 +3962,13 @@ function renderDpsOutputs(costs) {
   const liveOrion5 = getLiveOrion5Price();
   const needBeltCost = dpsState.A.eq.belt.id ? 0 : liveOrion5;
   const beltNote = needBeltCost > 0 ? `含獵戶+5 ${fmtGold(liveOrion5)}` : '沿用現有腰帶';
-  const c3Star2Pure  = c3 + 9.3*costs.reshaping_orb.eff;                        // 3★ 藍石：純重塑出 ≥2 有效 (P=10.8% -> 9.3顆)
-  const c3Star3Pure  = c3 + 142.8*costs.reshaping_orb.eff;                      // 3★ 藍石：純重塑出 3/3 全有效 (P=0.70% -> 142.8顆)
-  const c3Star3Focus = c3 + 5.4*costs.reshaping_orb.eff + 8.0*costs.focus_orb.eff; // 3★ 藍石：重塑G4 + 專注8選出3/3全有效
-  const cMidStone3   = c4 + 10*costs.reshaping_orb.eff + 3*costs.focus_orb.eff; // 4★ 紅石：10重塑出G4+G3 + 3專注出3有效+1廢
-  const cMidStone4   = c4 + 10*costs.reshaping_orb.eff + 13*costs.focus_orb.eff;// 4★ 紅石：10重塑出G4+G3 + 13專注出4/4全有效
-  const cG6SpRouteB  = c4 + 26*costs.reshaping_orb.eff + 2*costs.binding_orb.eff + 21.33*costs.reforging_orb.eff + 3.5*costs.exchange_orb.eff;
+  // All expectations below are EXACT without-replacement math using k=8 valid combat affixes:
+  const c3Star2Pure  = c3 + 11.71*costs.reshaping_orb.eff;                        // 3★ 純重塑出 ≥2/3 有效 (k=8: P=8.54% -> 11.71顆, 期望倍率 2.73x)
+  const c3Star3Pure  = c3 + 214.1*costs.reshaping_orb.eff;                        // 3★ 純重塑出 3/3 全有效 (k=8: P=0.467% -> 214.1顆, 期望倍率 4.10x)
+  const c3Star3Focus = c3 + 5.35*costs.reshaping_orb.eff + 7.99*costs.focus_orb.eff; // 3★ 重塑出≥1 G4(5.35顆) + 專注k=8出3/3全有效(7.99顆, 期望倍率 5.23x)
+  const cMidStone3   = c4 + 9.56*costs.reshaping_orb.eff + 5.40*costs.focus_orb.eff; // 4★ 重塑出G4+G3(9.56顆) + 專注k=8確保G4&G3皆有效且≥3有效(18.53% -> 5.40顆)
+  const cMidStone4   = c4 + 9.56*costs.reshaping_orb.eff + 19.04*costs.focus_orb.eff;// 4★ 重塑出G4+G3(9.56顆) + 專注k=8出4/4全有效(5.25% -> 19.04顆)
+  const cG6SpRouteB  = c4 + 26.05*costs.reshaping_orb.eff + 2*costs.binding_orb.eff + 21.34*costs.reforging_orb.eff + 4.0*costs.exchange_orb.eff;
 
   const wId = dpsState.A.eq.main_hand.id;
   const wE = dpsState.A.eq.main_hand.enh;
@@ -3845,8 +3995,8 @@ function renderDpsOutputs(costs) {
     g6Stat2: { id:'crit_dmg',  label:'暴擊傷害' },
     b3_2: [
       [{id:'ranged_dmg',g:2},{id:'crit_dmg',g:2},{id:'',g:1},{id:'',g:1}],
-      [{id:'atk_speed',g:2},{id:'auto_dmg',g:2},{id:'',g:1},{id:'',g:1}],
-      [{id:'phys_amp',g:2},{id:'crit_rate',g:2},{id:'',g:1},{id:'',g:1}]
+      [{id:'atk_speed',g:2},{id:'auto_dmg',g:1},{id:'',g:1},{id:'',g:1}],
+      [{id:'phys_amp',g:2},{id:'crit_rate',g:1},{id:'',g:1},{id:'',g:1}]
     ],
     b3_3p: [
       [{id:'ranged_dmg',g:2},{id:'crit_dmg',g:2},{id:'atk_speed',g:1},{id:'',g:1}],
@@ -3873,8 +4023,8 @@ function renderDpsOutputs(costs) {
     g6Stat2: { id:'auto_dmg',  label:'自動攻擊傷害' },
     b3_2: [
       [{id:'melee_dmg',g:2},{id:'atk_speed',g:2},{id:'',g:1},{id:'',g:1}],
-      [{id:'auto_dmg',g:2},{id:'phys_amp',g:2},{id:'',g:1},{id:'',g:1}],
-      [{id:'crit_rate',g:2},{id:'crit_dmg',g:2},{id:'',g:1},{id:'',g:1}]
+      [{id:'auto_dmg',g:2},{id:'phys_amp',g:1},{id:'',g:1},{id:'',g:1}],
+      [{id:'crit_rate',g:2},{id:'crit_dmg',g:1},{id:'',g:1},{id:'',g:1}]
     ],
     b3_3p: [
       [{id:'melee_dmg',g:2},{id:'atk_speed',g:2},{id:'auto_dmg',g:1},{id:'',g:1}],
@@ -3901,8 +4051,8 @@ function renderDpsOutputs(costs) {
     g6Stat2: { id:'cast_speed',  label:'施法速度' },
     b3_2: [
       [{id:'elem_amp',g:2},{id:'crit_dmg',g:2},{id:'',g:1},{id:'',g:1}],
-      [{id:'cast_speed',g:2},{id:'ability_haste',g:2},{id:'',g:1},{id:'',g:1}],
-      [{id:'magic_dmg',g:2},{id:'ability_dmg',g:2},{id:'',g:1},{id:'',g:1}]
+      [{id:'cast_speed',g:2},{id:'ability_haste',g:1},{id:'',g:1},{id:'',g:1}],
+      [{id:'magic_dmg',g:2},{id:'ability_dmg',g:1},{id:'',g:1},{id:'',g:1}]
     ],
     b3_3p: [
       [{id:'elem_amp',g:2},{id:'crit_dmg',g:2},{id:'magic_dmg',g:1},{id:'',g:1}],
@@ -3927,9 +4077,9 @@ function renderDpsOutputs(costs) {
       apply: c => { c.eq.main_hand.enh = wNextE; }
     },
     {
-      name: `🟦 3 顆 3★ 藍石（各 2 有效，純重塑 G2+G2 均值，${beltNote}）`,
+      name: `🟦 3 顆 3★ 藍石（各 2 有效，純重塑 均值2.7x，${beltNote}）`,
       cost: needBeltCost + 3*c3Star2Pure,
-      costLabel: costWithBreak(needBeltCost + 3*c3Star2Pure, `單顆：3★底子 ${fmtGold(c3)} + 9.3重塑`),
+      costLabel: costWithBreak(needBeltCost + 3*c3Star2Pure, `單顆：3★底子 ${fmtGold(c3)} + 11.7重塑(k=8)`),
       apply: c => {
         if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5};
         c.talismans[0]=cloneCfg(midSets.b3_2[0]); c.talismans[1]=cloneCfg(midSets.b3_2[1]); c.talismans[2]=cloneCfg(midSets.b3_2[2]);
@@ -3938,7 +4088,7 @@ function renderDpsOutputs(costs) {
     {
       name: `🟦 3 顆 3★ 藍石（各 3 有效全中，純重塑 G2+G2+G1，${beltNote}）`,
       cost: needBeltCost + 3*c3Star3Pure,
-      costLabel: costWithBreak(needBeltCost + 3*c3Star3Pure, `單顆：3★底子 ${fmtGold(c3)} + 143重塑`),
+      costLabel: costWithBreak(needBeltCost + 3*c3Star3Pure, `單顆：3★底子 ${fmtGold(c3)} + 214重塑(k=8)`),
       apply: c => {
         if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5};
         c.talismans[0]=cloneCfg(midSets.b3_3p[0]); c.talismans[1]=cloneCfg(midSets.b3_3p[1]); c.talismans[2]=cloneCfg(midSets.b3_3p[2]);
@@ -3947,31 +4097,31 @@ function renderDpsOutputs(costs) {
     {
       name: `🟦 3 顆 3★ 藍石（各 3 有效全中，重塑G4+專注 G4+G2+G1，${beltNote}）`,
       cost: needBeltCost + 3*c3Star3Focus,
-      costLabel: costWithBreak(needBeltCost + 3*c3Star3Focus, `單顆：3★底子 ${fmtGold(c3)} + 5.4重塑 + 8專注`),
+      costLabel: costWithBreak(needBeltCost + 3*c3Star3Focus, `單顆：3★底子 ${fmtGold(c3)} + 5.4重塑 + 8.0專注(k=8)`),
       apply: c => {
         if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5};
         c.talismans[0]=cloneCfg(midSets.b3_3f[0]); c.talismans[1]=cloneCfg(midSets.b3_3f[1]); c.talismans[2]=cloneCfg(midSets.b3_3f[2]);
       }
     },
     {
-      name: `💎 1 顆 4★ 寫實中階石（3有效+1廢：${midSets.desc1}，${beltNote}）`,
+      name: `💎 1 顆 4★ 寫實中階石（3有效+1廢，確保G4/G3不歪：${midSets.desc1}，${beltNote}）`,
       cost: needBeltCost + cMidStone3,
-      costLabel: costWithBreak(needBeltCost + cMidStone3, `4★底子 ${fmtGold(c4)} + 10重塑 + 3專注`),
+      costLabel: costWithBreak(needBeltCost + cMidStone3, `4★底子 ${fmtGold(c4)} + 9.6重塑 + 5.4專注(k=8)`),
       apply: c => { if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5}; c.talismans[0]=cloneCfg(midSets.s1); }
     },
     {
-      name: `💎 3 顆 4★ 寫實中階石（各3有效+1廢：${midSets.desc3}，${beltNote}）`,
+      name: `💎 3 顆 4★ 寫實中階石（各3有效+1廢，確保G4/G3不歪：${midSets.desc3}，${beltNote}）`,
       cost: needBeltCost + 3*cMidStone3,
-      costLabel: costWithBreak(needBeltCost + 3*cMidStone3, `單顆：4★底子 ${fmtGold(c4)} + 10重塑 + 3專注`),
+      costLabel: costWithBreak(needBeltCost + 3*cMidStone3, `單顆：4★底子 ${fmtGold(c4)} + 9.6重塑 + 5.4專注(k=8)`),
       apply: c => {
         if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5};
         c.talismans[0]=cloneCfg(midSets.s1); c.talismans[1]=cloneCfg(midSets.s2); c.talismans[2]=cloneCfg(midSets.s3);
       }
     },
     {
-      name: `👑 3 顆 4★ 頂配中階石（各4全核心，${beltNote}）`,
+      name: `👑 3 顆 4★ 頂配中階石（各4/4全核心，${beltNote}）`,
       cost: needBeltCost + 3*cMidStone4,
-      costLabel: costWithBreak(needBeltCost + 3*cMidStone4, `單顆：4★底子 ${fmtGold(c4)} + 10重塑 + 13專注`),
+      costLabel: costWithBreak(needBeltCost + 3*cMidStone4, `單顆：4★底子 ${fmtGold(c4)} + 9.6重塑 + 19.0專注(k=8)`),
       apply: c => {
         if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5};
         c.talismans[0]=cloneCfg(midSets.top4[0]); c.talismans[1]=cloneCfg(midSets.top4[1]); c.talismans[2]=cloneCfg(midSets.top4[2]);
@@ -3979,44 +4129,44 @@ function renderDpsOutputs(costs) {
     },
     {
       name: `✨ 單條 G1 ✦ 回響（4★，${beltNote}，不含其餘詞條）`,
-      cost: needBeltCost + c4 + 26*costs.reshaping_orb.eff,
-      costLabel: costWithBreak(needBeltCost + c4 + 26*costs.reshaping_orb.eff, `4★底子 ${fmtGold(c4)} + 26重塑(4選1✦)`),
+      cost: needBeltCost + c4 + 26.05*costs.reshaping_orb.eff,
+      costLabel: costWithBreak(needBeltCost + c4 + 26.05*costs.reshaping_orb.eff, `4★底子 ${fmtGold(c4)} + 26.1重塑(4選1✦；指定單一需103顆)`),
       apply: c => { if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5}; c.talismans[0]=[{id:'sp_echo',g:1},{id:'',g:1},{id:'',g:1},{id:'',g:1}]; }
     },
     {
       name: `🌟 單條 G6 ✦ 回響（4★，${beltNote}，純測 G6 回響本身）`,
       cost: needBeltCost + cG6SpRouteB,
-      costLabel: costWithBreak(needBeltCost + cG6SpRouteB, `4★底子 + 26重塑(4選1✦) + 路線B升G6鎖死`),
+      costLabel: costWithBreak(needBeltCost + cG6SpRouteB, `4★底子 + 26.1重塑(4選1✦) + 2鎖/21.3重鑄/4置換`),
       apply: c => { if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5}; c.talismans[0]=[{id:'sp_echo',g:6},{id:'',g:1},{id:'',g:1},{id:'',g:1}]; }
     },
     ...(fam !== 'mage' ? [{
       name: `🌟 單條 G6 ✦ 穩定（4★，${beltNote}，普攻保底傷害）`,
       cost: needBeltCost + cG6SpRouteB,
-      costLabel: costWithBreak(needBeltCost + cG6SpRouteB, `4★底子 + 26重塑(4選1✦) + 路線B升G6鎖死`),
+      costLabel: costWithBreak(needBeltCost + cG6SpRouteB, `4★底子 + 26.1重塑(4選1✦) + 2鎖/21.3重鑄/4置換`),
       apply: c => { if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5}; c.talismans[0]=[{id:'sp_stability',g:6},{id:'',g:1},{id:'',g:1},{id:'',g:1}]; }
     }] : []),
     {
       name: `✨ 單條 G1 ✦ 制裁（4★，${beltNote}，視上方敵人血量）`,
-      cost: needBeltCost + c4 + 26*costs.reshaping_orb.eff,
-      costLabel: costWithBreak(needBeltCost + c4 + 26*costs.reshaping_orb.eff, `4★底子 ${fmtGold(c4)} + 26重塑(4選1✦)`),
+      cost: needBeltCost + c4 + 26.05*costs.reshaping_orb.eff,
+      costLabel: costWithBreak(needBeltCost + c4 + 26.05*costs.reshaping_orb.eff, `4★底子 ${fmtGold(c4)} + 26.1重塑(4選1✦；指定單一需103顆)`),
       apply: c => { if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5}; c.talismans[0]=[{id:'sp_punish',g:1},{id:'',g:1},{id:'',g:1},{id:'',g:1}]; }
     },
     {
       name: `🌟 單條 G6 ✦ 制裁（4★，${beltNote}，視上方敵人血量）`,
       cost: needBeltCost + cG6SpRouteB,
-      costLabel: costWithBreak(needBeltCost + cG6SpRouteB, `4★底子 + 26重塑(4選1✦) + 路線B升G6鎖死`),
+      costLabel: costWithBreak(needBeltCost + cG6SpRouteB, `4★底子 + 26.1重塑(4選1✦) + 2鎖/21.3重鑄/4置換`),
       apply: c => { if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5}; c.talismans[0]=[{id:'sp_punish',g:6},{id:'',g:1},{id:'',g:1},{id:'',g:1}]; }
     },
     {
       name: `🔥 單條 G6 ${midSets.g6Stat1.label}（4★，${beltNote}）`,
-      cost: needBeltCost + c4 + 16*costs.reforging_orb.eff + 3*costs.focus_orb.eff,
-      costLabel: costWithBreak(needBeltCost + c4 + 16*costs.reforging_orb.eff + 3*costs.focus_orb.eff, `4★底子 + 16重鑄 + 3專注`),
+      cost: needBeltCost + c4 + 16.13*costs.reforging_orb.eff + 2.93*costs.focus_orb.eff,
+      costLabel: costWithBreak(needBeltCost + c4 + 16.13*costs.reforging_orb.eff + 2.93*costs.focus_orb.eff, `4★底子 + 16.1重鑄 + 2.9專注(G6中4大核心任一；指定單詞9.3顆)`),
       apply: c => { if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5}; c.talismans[0]=[{id:midSets.g6Stat1.id,g:6},{id:'',g:1},{id:'',g:1},{id:'',g:1}]; }
     },
     {
       name: `🔥 單條 G6 ${midSets.g6Stat2.label}（4★，${beltNote}）`,
-      cost: needBeltCost + c4 + 16*costs.reforging_orb.eff + 3*costs.focus_orb.eff,
-      costLabel: costWithBreak(needBeltCost + c4 + 16*costs.reforging_orb.eff + 3*costs.focus_orb.eff, `4★底子 + 16重鑄 + 3專注`),
+      cost: needBeltCost + c4 + 16.13*costs.reforging_orb.eff + 2.93*costs.focus_orb.eff,
+      costLabel: costWithBreak(needBeltCost + c4 + 16.13*costs.reforging_orb.eff + 2.93*costs.focus_orb.eff, `4★底子 + 16.1重鑄 + 2.9專注(G6中4大核心任一；指定單詞9.3顆)`),
       apply: c => { if (!c.eq.belt.id) c.eq.belt={id:'orions_belt',enh:5}; c.talismans[0]=[{id:midSets.g6Stat2.id,g:6},{id:'',g:1},{id:'',g:1},{id:'',g:1}]; }
     }
   ];
@@ -4024,7 +4174,7 @@ function renderDpsOutputs(costs) {
   const benchRows = benchSpecs.map(sp => {
     const tmp = cloneCfg(dpsState.A);
     sp.apply(tmp);
-    const out = computeSteadyDps(tmp, t, hp, res);
+    const out = computeSteadyDps(tmp, t, hp, res, eva);
     const gainPct = resA.totalDps > 0 ? ((out.totalDps - resA.totalDps) / resA.totalDps) * 100 : 0;
     const per10Yi = sp.cost > 0 ? gainPct / (sp.cost / 1e9) : 0;
     return { ...sp, newDps: out.totalDps, gainPct, per10Yi };
@@ -4045,9 +4195,29 @@ function renderDpsTab(costs) {
   renderDpsOutputs(costs);
 }
 
+window.dpsApplyMonsterPreset = function(preset) {
+  if (preset === 'd4t0') {
+    dpsState.targets = 1;
+    dpsState.enemyHp = 10000;
+    dpsState.enemyRes = 100;
+    dpsState.enemyEvasion = 500;
+  } else {
+    dpsState.targets = 1;
+    dpsState.enemyHp = 10000;
+    dpsState.enemyRes = 0;
+    dpsState.enemyEvasion = 0;
+  }
+  document.getElementById('dpsTargets').value = String(dpsState.targets);
+  document.getElementById('dpsEnemyHp').value = String(dpsState.enemyHp);
+  document.getElementById('dpsEnemyRes').value = String(dpsState.enemyRes);
+  document.getElementById('dpsEnemyEvasion').value = String(dpsState.enemyEvasion);
+  renderDpsOutputs(computeCosts());
+};
+
 document.getElementById('dpsTargets').addEventListener('change', e => { dpsState.targets = Number(e.target.value); renderDpsOutputs(computeCosts()); });
 document.getElementById('dpsEnemyHp').addEventListener('change', e => { dpsState.enemyHp = Number(e.target.value); renderDpsOutputs(computeCosts()); });
 document.getElementById('dpsEnemyRes').addEventListener('change', e => { dpsState.enemyRes = Number(e.target.value); renderDpsOutputs(computeCosts()); });
+document.getElementById('dpsEnemyEvasion').addEventListener('input', e => { dpsState.enemyEvasion = Math.max(0, Number(e.target.value) || 0); renderDpsOutputs(computeCosts()); });
 document.getElementById('dpsUpgradeCostYi').addEventListener('input', e => { dpsState.upgradeCostYi = Number(e.target.value) || 0; renderDpsOutputs(computeCosts()); });
 
 // Init
