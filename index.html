@@ -786,8 +786,8 @@
           </select>
         </div>
         <div class="ctrl-group">
-          <label for="dpsUpgradeCostYi">B 組額外花費（億）：</label>
-          <input id="dpsUpgradeCostYi" type="number" min="0" step="1" value="50" style="width:74px;" />
+          <label for="dpsUpgradeCostYi">B 組額外花費（B）：</label>
+          <input id="dpsUpgradeCostYi" type="number" min="0" step="0.1" value="5" style="width:74px;" />
         </div>
       </div>
     </div>
@@ -807,7 +807,7 @@
         <div class="v" id="dpsValDiff">-</div>
       </div>
       <div class="kpi">
-        <div class="k">性價比（每花 10 億漲幅）</div>
+        <div class="k">性價比（每花 1B 漲幅）</div>
         <div class="v" id="dpsValRoi" style="color:var(--gold);">-</div>
       </div>
     </div>
@@ -842,7 +842,7 @@
               <th class="num">新穩定 DPS</th>
               <th class="num">DPS 提升 %</th>
               <th class="num">預估花費參考</th>
-              <th class="num">每 10 億漲幅</th>
+              <th class="num">每 1B 漲幅</th>
             </tr>
           </thead>
           <tbody id="dpsBenchBody"></tbody>
@@ -1191,9 +1191,10 @@ function computeCosts() {
 
 function fmtGold(v) {
   if (!isFinite(v) || v <= 0) return '—';
-  if (v >= 1e8) return (v / 1e8).toFixed(2) + ' 億';
-  if (v >= 1e6) return (v / 1e6).toFixed(1) + 'M';
-  if (v >= 1e4) return (v / 1e4).toFixed(1) + '萬';
+  if (v >= 1e12) return (v / 1e12).toFixed(2) + 'T';
+  if (v >= 1e9)  return (v / 1e9).toFixed(2) + 'B';
+  if (v >= 1e6)  return (v / 1e6).toFixed(1) + 'M';
+  if (v >= 1e3)  return (v / 1e3).toFixed(1) + 'K';
   return Math.round(v).toLocaleString();
 }
 
@@ -3127,7 +3128,7 @@ const dpsState = {
   targets: 1,
   enemyHp: 10000,
   enemyRes: 0,
-  upgradeCostYi: 50,
+  upgradeCostYi: 5,
   A: makeFire30BPreset(),
   B: makeFire30BPreset()
 };
@@ -3433,7 +3434,7 @@ window.dpsQuickTest = function(mode) {
   const costs = computeCosts();
   const cOrion5 = dpsState.A.eq.belt.id ? 0 : getLiveOrion5Price();
   let note = '';
-  let estYi = 50;
+  let estB = 5;
 
   if (mode === 'wep_plus1') {
     const curE = b.eq.main_hand.enh;
@@ -3441,11 +3442,11 @@ window.dpsQuickTest = function(mode) {
     b.eq.main_hand.enh = nextE;
     const upg = calcWeaponUpgradeCost(b.eq.main_hand.id, curE);
     if (upg && isFinite(upg.cost) && upg.cost > 0) {
-      estYi = Math.round(upg.cost / 1e8 * 10) / 10;
+      estB = Math.round(upg.cost / 1e9 * 100) / 100;
       note = `⚔️ B 組：主手武器 +${curE}→+${nextE}，最省路徑「${upg.label}」＝ 約 ${fmtGold(upg.cost)}（已自動填入花費）。`;
     } else {
-      estYi = 50;
-      note = `⚔️ B 組：主手武器 +${curE}→+${nextE}（市場無對應強化價差或原料價，暫以 50 億估計，可自行修改）。`;
+      estB = 5;
+      note = `⚔️ B 組：主手武器 +${curE}→+${nextE}（市場無對應強化價差或原料價，暫以 5B 估計，可自行修改）。`;
     }
   } else if (mode === 'g6_echo' || mode === 'g6_smite') {
     if (!b.eq.belt.id) { b.eq.belt = { id: 'orions_belt', enh: 5 }; }
@@ -3454,14 +3455,14 @@ window.dpsQuickTest = function(mode) {
     const c4 = 6*costs.basic_talisman_core.eff + costs.advanced_talisman_core.eff + costs.expert_talisman_core.eff;
     const fish = 35 * costs.reshaping_orb.eff;
     const routeB = 2*costs.binding_orb.eff + 21.33*costs.reforging_orb.eff + 3.5*costs.exchange_orb.eff;
-    estYi = Math.round((cOrion5 + c4 + fish + routeB) / 1e8);
+    estB = Math.round((cOrion5 + c4 + fish + routeB) / 1e9 * 100) / 100;
     note = `🌟 B 組：裝上獵戶腰帶+5 ＋ 單條「G6 ${AFFIX_MAP[spId].name}」（不含另外 3 條普通詞條，純測單一 G6 特殊詞條的威力！）。`;
   } else if (mode === 'g1_echo' || mode === 'g1_smite') {
     if (!b.eq.belt.id) { b.eq.belt = { id: 'orions_belt', enh: 5 }; }
     const spId = mode === 'g1_echo' ? 'sp_echo' : 'sp_punish';
     b.talismans[0] = [{ id: spId, g: 1 },{ id:'', g:1 },{ id:'', g:1 },{ id:'', g:1 }];
     const c4 = 6*costs.basic_talisman_core.eff + costs.advanced_talisman_core.eff + costs.expert_talisman_core.eff;
-    estYi = Math.round((cOrion5 + c4 + 26 * costs.reshaping_orb.eff) / 1e8);
+    estB = Math.round((cOrion5 + c4 + 26 * costs.reshaping_orb.eff) / 1e9 * 100) / 100;
     note = `✨ B 組：裝上獵戶腰帶+5 ＋ 單條「G1 ${AFFIX_MAP[spId].name}」（純重塑平價撈出版本）。`;
   } else if (mode === 'mid_1' || mode === 'mid_3') {
     if (!b.eq.belt.id) { b.eq.belt = { id: 'orions_belt', enh: 5 }; }
@@ -3490,7 +3491,7 @@ window.dpsQuickTest = function(mode) {
     }
     const perStone = 6*costs.basic_talisman_core.eff + costs.advanced_talisman_core.eff + costs.expert_talisman_core.eff + 10*costs.reshaping_orb.eff + 3*costs.focus_orb.eff;
     const cnt = mode === 'mid_3' ? 3 : 1;
-    estYi = Math.round((cOrion5 + cnt * perStone) / 1e8);
+    estB = Math.round((cOrion5 + cnt * perStone) / 1e9 * 100) / 100;
     const famZh = fam === 'ranged' ? '遠程' : (fam === 'melee' ? '近戰' : '法師');
     note = `💎 B 組：裝上獵戶腰帶+5 ＋ ${cnt} 顆「${famZh}寫實平均中階石」（10重塑+3專注：G4+G3+G2 三有效 ＋ 1 廢條）。`;
   } else if (mode === 'from_tab1') {
@@ -3501,8 +3502,8 @@ window.dpsQuickTest = function(mode) {
   }
 
   dpsState.B = b;
-  dpsState.upgradeCostYi = estYi;
-  document.getElementById('dpsUpgradeCostYi').value = estYi;
+  dpsState.upgradeCostYi = estB;
+  document.getElementById('dpsUpgradeCostYi').value = estB;
   document.getElementById('dpsQuickNote').textContent = note;
   renderDpsTab(costs);
 };
@@ -3749,9 +3750,9 @@ function renderDpsOutputs(costs) {
   diffEl.textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(1)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
   diffEl.style.color = diff > 0.05 ? 'var(--green)' : (diff < -0.05 ? 'var(--red)' : 'var(--muted)');
 
-  const costYi = Number(dpsState.upgradeCostYi) || 0;
-  document.getElementById('dpsValRoi').textContent = costYi > 0
-    ? `${pct >= 0 ? '+' : ''}${(pct / (costYi / 10)).toFixed(2)}% / 10億`
+  const costB = Number(dpsState.upgradeCostYi) || 0;
+  document.getElementById('dpsValRoi').textContent = costB > 0
+    ? `${pct >= 0 ? '+' : ''}${(pct / costB).toFixed(2)}% / 1B`
     : '—';
 
   // Skill Breakdown A vs B
@@ -3814,7 +3815,7 @@ function renderDpsOutputs(costs) {
   const wLiveDiff = (wUpg && isFinite(wUpg.cost) && wUpg.cost > 0) ? wUpg.cost : 50e8;
   const wCostLabel = (wUpg && isFinite(wUpg.cost) && wUpg.cost > 0)
     ? `${fmtGold(wLiveDiff)}<div class="small-note" style="font-size:0.72rem;">${wUpg.label}</div>`
-    : '暫估 50 億（市場無價）';
+    : '暫估 5B（市場無價）';
 
   // Class-aware realistic mid stones for Benchmark Table (auto-adapts to Mage / Ranged / Melee!)
   const midSets = fam === 'ranged' ? {
@@ -3937,7 +3938,7 @@ function renderDpsOutputs(costs) {
       <td class="num">${r.newDps.toFixed(1)}</td>
       <td class="num" style="color:var(--green);font-weight:700;">+${r.gainPct.toFixed(2)}%</td>
       <td class="num small-note">${r.costLabel || fmtGold(r.cost)}</td>
-      <td class="num" style="color:var(--gold);font-weight:700;">+${r.per10Yi.toFixed(2)}% / 10億</td>
+      <td class="num" style="color:var(--gold);font-weight:700;">+${r.per10Yi.toFixed(2)}% / 1B</td>
     </tr>`).join('');
 }
 
