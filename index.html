@@ -795,7 +795,7 @@
         </div>
         <div class="ctrl-group">
           <label for="dpsUpgradeCostYi">B 組額外花費（B）：</label>
-          <input id="dpsUpgradeCostYi" type="number" min="0" step="0.1" value="5" style="width:74px;" />
+          <input id="dpsUpgradeCostYi" type="number" min="0" step="0.01" value="5" style="width:82px;" />
         </div>
       </div>
       <div class="preset-bar" style="margin-top:8px;">
@@ -833,6 +833,7 @@
       </h2>
       <div class="preset-bar">
         <button class="sm fire" onclick="dpsQuickTest('armor_all_plus1')">🛡️ 廣義防具全+1（頭上下手腳副手暴飲，可連按）</button>
+        <button class="sm fire" onclick="dpsQuickTest('gemini_gloves_10')">🧤 換 +10 雙子手套</button>
         <button class="sm primary" onclick="dpsQuickTest('g6_echo')">🌟 裝獵戶+5 ＋ 單條 G6 ✦回響</button>
         <button class="sm primary" onclick="dpsQuickTest('g6_smite')">🌟 裝獵戶+5 ＋ 單條 G6 ✦制裁</button>
         <button class="sm" onclick="dpsQuickTest('g1_echo')">✨ 裝獵戶+5 ＋ 單條 G1 ✦回響</button>
@@ -853,6 +854,7 @@
         <button class="sm" onclick="dpsQuickTest('slot_plus1:pouch')">🧪 暴飲(袋子)+1</button>
         <button class="sm" onclick="dpsCopyAToB()" style="opacity:.85;">↺ 歸零</button>
       </div>
+      <div id="dpsAbilityQuickBar" class="preset-bar" style="margin-top:6px;"></div>
       <div id="dpsQuickNote" class="small-note" style="margin-top:8px;line-height:1.55;"></div>
     </div>
 
@@ -1093,7 +1095,7 @@ const FALLBACK_MARKET = {
     balance_rune:{a:6450000,b:4736000}, infinity_rune:{a:5980000,b:4016000},
     talisman_belt:{a:159000000,b:141000000}, dragon_belt:{a:520000000,b:440000000}, orions_belt:{a:1495000000,b:592000000}
   },
-  raw: {"/items/philosophers_mirror":{"0":{"a":592000000,"b":576000000}},"/items/talisman_belt":{"5":{"a":306000000,"b":300000000},"0":{"a":154800000,"b":140000000}},"/items/dragon_belt":{"5":{"a":600000000,"b":110000000},"0":{"a":454400000,"b":408000000}},"/items/orions_belt":{"5":{"a":1710000000,"b":855000000},"10":{"a":5600000000,"b":1530000000},"0":{"a":-1,"b":756000000}},"/items/blazing_trident":{"0":{"a":214400000,"b":198400000},"5":{"a":224000000,"b":-1},"7":{"a":250000000,"b":228000000},"8":{"a":336000000,"b":-1},"10":{"a":500000000,"b":480000000},"12":{"a":1400000000,"b":1300000000},"13":{"a":2650000000,"b":2500000000},"14":{"a":4800000000,"b":-1}},"/items/blooming_trident":{"0":{"a":232000000,"b":208800000},"5":{"a":250000000,"b":-1},"6":{"a":270000000,"b":-1},"7":{"a":290000000,"b":240000000},"8":{"a":342000000,"b":300000000},"10":{"a":550000000,"b":510000000},"11":{"a":870000000,"b":765000000},"12":{"a":1450000000,"b":-1},"13":{"a":2700000000,"b":2600000000}},"/items/chaotic_flail":{"0":{"a":244000000,"b":232000000},"5":{"a":275000000,"b":-1},"7":{"a":285000000,"b":260000000},"8":{"a":330000000,"b":-1},"10":{"a":612500000,"b":520000000},"12":{"a":1450000000,"b":1350000000},"13":{"a":-1,"b":2650000000},"14":{"a":5000000000,"b":4400000000}},"/items/cursed_bow":{"0":{"a":240000000,"b":224000000},"5":{"a":265000000,"b":-1},"6":{"a":285000000,"b":-1},"7":{"a":255000000,"b":224000000},"8":{"a":376000000,"b":312000000},"10":{"a":580000000,"b":510000000},"11":{"a":940000000,"b":-1},"12":{"a":1530000000,"b":1300000000},"13":{"a":-1,"b":2750000000},"14":{"a":5200000000,"b":-1}},"/items/furious_spear":{"0":{"a":230400000,"b":-1},"5":{"a":245000000,"b":-1},"6":{"a":265000000,"b":-1},"7":{"a":260000000,"b":236000000},"8":{"a":392000000,"b":-1},"10":{"a":520000000,"b":-1},"11":{"a":920000000,"b":590000000},"12":{"a":1375000000,"b":-1},"13":{"a":2600000000,"b":2550000000},"14":{"a":4800000000,"b":-1}},"/items/griffin_bulwark":{"0":{"a":266000000,"b":248000000},"5":{"a":285000000,"b":236000000},"6":{"a":312000000,"b":-1},"7":{"a":324000000,"b":285000000},"8":{"a":368000000,"b":318000000},"10":{"a":560000000,"b":510000000},"12":{"a":1590000000,"b":1375000000},"14":{"a":5600000000,"b":-1}},"/items/regal_sword":{"0":{"a":220800000,"b":197600000},"5":{"a":255000000,"b":-1},"6":{"a":265000000,"b":-1},"7":{"a":270000000,"b":220000000},"8":{"a":336000000,"b":290000000},"9":{"a":500000000,"b":-1},"10":{"a":570000000,"b":520000000},"11":{"a":900000000,"b":795000000},"12":{"a":1500000000,"b":1300000000},"13":{"a":2850000000,"b":2450000000},"14":{"a":6250000000,"b":-1}},"/items/rippling_trident":{"0":{"a":209600000,"b":200000000},"1":{"a":212000000,"b":-1},"5":{"a":224000000,"b":196000000},"6":{"a":245000000,"b":-1},"7":{"a":245000000,"b":-1},"8":{"a":295000000,"b":-1},"10":{"a":500000000,"b":-1},"11":{"a":870000000,"b":780000000},"12":{"a":1425000000,"b":-1},"13":{"a":2600000000,"b":2320000000},"14":{"a":5100000000,"b":-1}},"/items/sundering_crossbow":{"0":{"a":239200000,"b":219200000},"5":{"a":265000000,"b":236000000},"6":{"a":295000000,"b":-1},"7":{"a":270000000,"b":236000000},"8":{"a":330000000,"b":306000000},"10":{"a":540000000,"b":510000000},"11":{"a":-1,"b":795000000},"12":{"a":1500000000,"b":1325000000},"13":{"a":2800000000,"b":2550000000},"14":{"a":5200000000,"b":-1}},"/items/taurus_slasher":{"0":{"a":-1,"b":150000000},"7":{"a":600000000,"b":-1},"10":{"a":1425000000,"b":725000000},"14":{"a":-1,"b":6000000000}},"/items/magicians_hat":{"7":{"a":96000000,"b":85500000},"12":{"a":1020000000,"b":795000000},"9":{"a":200000000,"b":-1},"11":{"a":-1,"b":448000000},"5":{"a":81000000,"b":68750000},"8":{"a":125000000,"b":-1},"2":{"a":81000000,"b":-1},"14":{"a":3760000000,"b":-1},"0":{"a":71000000,"b":67500000},"10":{"a":260000000,"b":240000000},"13":{"a":1680000000,"b":-1}},"/items/royal_fire_robe_top":{"7":{"a":108000000,"b":96000000},"12":{"a":1040000000,"b":920000000},"5":{"a":-1,"b":76500000},"14":{"a":4080000000,"b":-1},"0":{"a":71500000,"b":69250000},"6":{"a":92000000,"b":-1},"10":{"a":318000000,"b":306000000},"13":{"a":2040000000,"b":1800000000}},"/items/royal_fire_robe_bottoms":{"7":{"a":87000000,"b":76500000},"12":{"a":920000000,"b":-1},"11":{"a":662500000,"b":-1},"5":{"a":65000000,"b":53000000},"8":{"a":125000000,"b":-1},"0":{"a":61500000,"b":56800000},"6":{"a":76500000,"b":-1},"10":{"a":300000000,"b":280000000},"13":{"a":2120000000,"b":-1}},"/items/royal_water_robe_top":{"7":{"a":106000000,"b":94000000},"12":{"a":1020000000,"b":-1},"8":{"a":142500000,"b":-1},"0":{"a":74500000,"b":63250000},"6":{"a":90000000,"b":-1},"10":{"a":312000000,"b":275000000},"13":{"a":2240000000,"b":1880000000}},"/items/royal_water_robe_bottoms":{"7":{"a":84000000,"b":-1},"12":{"a":920000000,"b":-1},"8":{"a":122500000,"b":-1},"5":{"a":79500000,"b":-1},"2":{"a":61250000,"b":-1},"14":{"a":4900000000,"b":-1},"0":{"a":62000000,"b":55600000},"6":{"a":81000000,"b":-1},"10":{"a":295000000,"b":260000000},"13":{"a":2080000000,"b":-1}},"/items/royal_nature_robe_top":{"7":{"a":106000000,"b":96000000},"12":{"a":1020000000,"b":900000000},"11":{"a":650000000,"b":-1},"5":{"a":82500000,"b":-1},"8":{"a":150000000,"b":-1},"14":{"a":5200000000,"b":-1},"0":{"a":71750000,"b":61500000},"6":{"a":-1,"b":81000000},"10":{"a":336000000,"b":290000000},"13":{"a":-1,"b":1920000000}},"/items/royal_nature_robe_bottoms":{"7":{"a":88500000,"b":84000000},"12":{"a":940000000,"b":840000000},"3":{"a":70000000,"b":-1},"11":{"a":637500000,"b":510000000},"5":{"a":63750000,"b":-1},"8":{"a":137500000,"b":-1},"0":{"a":63000000,"b":56200000},"6":{"a":82500000,"b":-1},"10":{"a":300000000,"b":255000000},"13":{"a":1960000000,"b":-1}},"/items/chrono_gloves":{"12":{"a":118000000,"b":100000000},"7":{"a":12500000,"b":12250000},"5":{"a":6625000,"b":-1},"16":{"a":2800000000,"b":-1},"10":{"a":44800000,"b":40000000},"2":{"a":5900000,"b":-1},"8":{"a":22000000,"b":-1},"0":{"a":5560000,"b":5040000},"15":{"a":1350000000,"b":-1},"14":{"a":400000000,"b":208000000},"11":{"a":87000000,"b":-1},"6":{"a":12000000,"b":-1},"13":{"a":265000000,"b":-1}},"/items/pathseeker_boots":{"7":{"a":94000000,"b":75000000},"12":{"a":765000000,"b":687500000},"9":{"a":232000000,"b":-1},"8":{"a":122500000,"b":-1},"5":{"a":-1,"b":70000000},"15":{"a":4720000000,"b":-1},"14":{"a":3760000000,"b":-1},"0":{"a":76800000,"b":70000000},"6":{"a":87000000,"b":-1},"10":{"a":232000000,"b":208000000},"13":{"a":1740000000,"b":-1}},"/items/bishops_codex":{"7":{"a":94000000,"b":81000000},"12":{"a":765000000,"b":-1},"9":{"a":192000000,"b":-1},"11":{"a":432000000,"b":-1},"5":{"a":75000000,"b":70000000},"14":{"a":3120000000,"b":-1},"0":{"a":78300000,"b":70500000},"6":{"a":96000000,"b":-1},"10":{"a":245000000,"b":232000000},"13":{"a":1740000000,"b":1400000000}},"/items/guzzling_pouch":{"7":{"a":490000000,"b":440000000},"12":{"a":2750000000,"b":-1},"9":{"a":855000000,"b":725000000},"11":{"a":1680000000,"b":-1},"5":{"a":368000000,"b":330000000},"0":{"a":-1,"b":325200000},"6":{"a":416000000,"b":368000000},"10":{"a":1020000000,"b":1000000000},"8":{"a":590000000,"b":-1}},"/items/acrobatic_hood":{"7":{"a":82500000,"b":75000000},"12":{"a":920000000,"b":810000000},"8":{"a":110000000,"b":-1},"5":{"a":72500000,"b":-1},"2":{"a":73750000,"b":-1},"14":{"a":3840000000,"b":-1},"0":{"a":61500000,"b":55400000},"6":{"a":79500000,"b":-1},"10":{"a":245000000,"b":220000000},"13":{"a":1740000000,"b":-1}},"/items/marksman_bracers":{"7":{"a":92000000,"b":88500000},"12":{"a":780000000,"b":737500000},"11":{"a":560000000,"b":-1},"8":{"a":122500000,"b":-1},"14":{"a":2950000000,"b":-1},"0":{"a":77100000,"b":69500000},"6":{"a":88500000,"b":-1},"10":{"a":245000000,"b":236000000},"13":{"a":1500000000,"b":-1}},"/items/maelstrom_plate_body":{"7":{"a":104000000,"b":96000000},"12":{"a":885000000,"b":750000000},"11":{"a":687500000,"b":408000000},"5":{"a":88500000,"b":73750000},"0":{"a":79500000,"b":70500000},"6":{"a":98000000,"b":-1},"10":{"a":285000000,"b":255000000},"13":{"a":1680000000,"b":1450000000}},"/items/maelstrom_plate_legs":{"7":{"a":90000000,"b":75000000},"12":{"a":795000000,"b":780000000},"9":{"a":245000000,"b":-1},"11":{"a":600000000,"b":-1},"5":{"a":71250000,"b":62500000},"8":{"a":125000000,"b":-1},"1":{"a":68750000,"b":-1},"0":{"a":60500000,"b":57200000},"6":{"a":81000000,"b":68750000},"10":{"a":260000000,"b":212000000},"13":{"a":1710000000,"b":-1}},"/items/kraken_tunic":{"7":{"a":100000000,"b":96000000},"12":{"a":1040000000,"b":-1},"8":{"a":156000000,"b":-1},"5":{"a":85500000,"b":-1},"1":{"a":94000000,"b":-1},"0":{"a":78600000,"b":70250000},"6":{"a":96000000,"b":-1},"10":{"a":318000000,"b":285000000},"13":{"a":1840000000,"b":1800000000}},"/items/kraken_chaps":{"7":{"a":92000000,"b":81000000},"12":{"a":920000000,"b":885000000},"3":{"a":68750000,"b":-1},"11":{"a":500000000,"b":-1},"5":{"a":73750000,"b":-1},"8":{"a":116000000,"b":-1},"14":{"a":4640000000,"b":-1},"0":{"a":66000000,"b":60000000},"6":{"a":82500000,"b":-1},"10":{"a":270000000,"b":250000000},"13":{"a":1740000000,"b":1650000000}},"/items/radiant_hat":{"3":{"a":765000,"b":-1},"4":{"a":3180000,"b":-1},"2":{"a":810000,"b":-1},"0":{"a":414400,"b":-1},"6":{"a":4720000,"b":-1},"5":{"a":2500000,"b":-1}},"/items/flaming_robe_top":{"7":{"a":1225000,"b":-1},"8":{"a":2320000,"b":-1},"3":{"a":360000,"b":-1},"4":{"a":408000,"b":-1},"5":{"a":285000,"b":-1},"2":{"a":250000,"b":-1},"1":{"a":270000,"b":-1},"0":{"a":260000,"b":231200},"6":{"a":700000,"b":-1},"10":{"a":4640000,"b":3760000},"13":{"a":59000000,"b":-1}},"/items/flaming_robe_bottoms":{"7":{"a":1020000,"b":-1},"9":{"a":4400000,"b":-1},"3":{"a":306000,"b":-1},"10":{"a":6875000,"b":5700000},"0":{"a":207200,"b":178800},"5":{"a":384000,"b":-1},"2":{"a":300000,"b":-1}},"/items/sorcerer_boots":{"7":{"a":1325000,"b":1160000},"12":{"a":20800000,"b":18000000},"9":{"a":5300000,"b":-1},"3":{"a":520000,"b":-1},"5":{"a":490000,"b":-1},"15":{"a":159000000,"b":-1},"1":{"a":675000,"b":-1},"14":{"a":79500000,"b":67500000},"0":{"a":544000,"b":516000},"6":{"a":810000,"b":-1},"10":{"a":6500000,"b":5500000},"13":{"a":45600000,"b":-1}}}
+  raw: {"/items/philosophers_mirror":{"0":{"a":592000000,"b":576000000}},"/items/talisman_belt":{"5":{"a":306000000,"b":300000000},"0":{"a":154800000,"b":140000000}},"/items/dragon_belt":{"5":{"a":600000000,"b":110000000},"0":{"a":454400000,"b":408000000}},"/items/orions_belt":{"5":{"a":1710000000,"b":855000000},"10":{"a":5600000000,"b":1530000000},"0":{"a":-1,"b":756000000}},"/items/blazing_trident":{"0":{"a":214400000,"b":198400000},"5":{"a":224000000,"b":-1},"7":{"a":250000000,"b":228000000},"8":{"a":336000000,"b":-1},"10":{"a":500000000,"b":480000000},"12":{"a":1400000000,"b":1300000000},"13":{"a":2650000000,"b":2500000000},"14":{"a":4800000000,"b":-1}},"/items/blooming_trident":{"0":{"a":232000000,"b":208800000},"5":{"a":250000000,"b":-1},"6":{"a":270000000,"b":-1},"7":{"a":290000000,"b":240000000},"8":{"a":342000000,"b":300000000},"10":{"a":550000000,"b":510000000},"11":{"a":870000000,"b":765000000},"12":{"a":1450000000,"b":-1},"13":{"a":2700000000,"b":2600000000}},"/items/chaotic_flail":{"0":{"a":244000000,"b":232000000},"5":{"a":275000000,"b":-1},"7":{"a":285000000,"b":260000000},"8":{"a":330000000,"b":-1},"10":{"a":612500000,"b":520000000},"12":{"a":1450000000,"b":1350000000},"13":{"a":-1,"b":2650000000},"14":{"a":5000000000,"b":4400000000}},"/items/cursed_bow":{"0":{"a":240000000,"b":224000000},"5":{"a":265000000,"b":-1},"6":{"a":285000000,"b":-1},"7":{"a":255000000,"b":224000000},"8":{"a":376000000,"b":312000000},"10":{"a":580000000,"b":510000000},"11":{"a":940000000,"b":-1},"12":{"a":1530000000,"b":1300000000},"13":{"a":-1,"b":2750000000},"14":{"a":5200000000,"b":-1}},"/items/furious_spear":{"0":{"a":230400000,"b":-1},"5":{"a":245000000,"b":-1},"6":{"a":265000000,"b":-1},"7":{"a":260000000,"b":236000000},"8":{"a":392000000,"b":-1},"10":{"a":520000000,"b":-1},"11":{"a":920000000,"b":590000000},"12":{"a":1375000000,"b":-1},"13":{"a":2600000000,"b":2550000000},"14":{"a":4800000000,"b":-1}},"/items/griffin_bulwark":{"0":{"a":266000000,"b":248000000},"5":{"a":285000000,"b":236000000},"6":{"a":312000000,"b":-1},"7":{"a":324000000,"b":285000000},"8":{"a":368000000,"b":318000000},"10":{"a":560000000,"b":510000000},"12":{"a":1590000000,"b":1375000000},"14":{"a":5600000000,"b":-1}},"/items/regal_sword":{"0":{"a":220800000,"b":197600000},"5":{"a":255000000,"b":-1},"6":{"a":265000000,"b":-1},"7":{"a":270000000,"b":220000000},"8":{"a":336000000,"b":290000000},"9":{"a":500000000,"b":-1},"10":{"a":570000000,"b":520000000},"11":{"a":900000000,"b":795000000},"12":{"a":1500000000,"b":1300000000},"13":{"a":2850000000,"b":2450000000},"14":{"a":6250000000,"b":-1}},"/items/rippling_trident":{"0":{"a":209600000,"b":200000000},"1":{"a":212000000,"b":-1},"5":{"a":224000000,"b":196000000},"6":{"a":245000000,"b":-1},"7":{"a":245000000,"b":-1},"8":{"a":295000000,"b":-1},"10":{"a":500000000,"b":-1},"11":{"a":870000000,"b":780000000},"12":{"a":1425000000,"b":-1},"13":{"a":2600000000,"b":2320000000},"14":{"a":5100000000,"b":-1}},"/items/sundering_crossbow":{"0":{"a":239200000,"b":219200000},"5":{"a":265000000,"b":236000000},"6":{"a":295000000,"b":-1},"7":{"a":270000000,"b":236000000},"8":{"a":330000000,"b":306000000},"10":{"a":540000000,"b":510000000},"11":{"a":-1,"b":795000000},"12":{"a":1500000000,"b":1325000000},"13":{"a":2800000000,"b":2550000000},"14":{"a":5200000000,"b":-1}},"/items/taurus_slasher":{"0":{"a":-1,"b":150000000},"7":{"a":600000000,"b":-1},"10":{"a":1425000000,"b":725000000},"14":{"a":-1,"b":6000000000}},"/items/magicians_hat":{"7":{"a":96000000,"b":85500000},"12":{"a":1020000000,"b":795000000},"9":{"a":200000000,"b":-1},"11":{"a":-1,"b":448000000},"5":{"a":81000000,"b":68750000},"8":{"a":125000000,"b":-1},"2":{"a":81000000,"b":-1},"14":{"a":3760000000,"b":-1},"0":{"a":71000000,"b":67500000},"10":{"a":260000000,"b":240000000},"13":{"a":1680000000,"b":-1}},"/items/royal_fire_robe_top":{"7":{"a":108000000,"b":96000000},"12":{"a":1040000000,"b":920000000},"5":{"a":-1,"b":76500000},"14":{"a":4080000000,"b":-1},"0":{"a":71500000,"b":69250000},"6":{"a":92000000,"b":-1},"10":{"a":318000000,"b":306000000},"13":{"a":2040000000,"b":1800000000}},"/items/royal_fire_robe_bottoms":{"7":{"a":87000000,"b":76500000},"12":{"a":920000000,"b":-1},"11":{"a":662500000,"b":-1},"5":{"a":65000000,"b":53000000},"8":{"a":125000000,"b":-1},"0":{"a":61500000,"b":56800000},"6":{"a":76500000,"b":-1},"10":{"a":300000000,"b":280000000},"13":{"a":2120000000,"b":-1}},"/items/royal_water_robe_top":{"7":{"a":106000000,"b":94000000},"12":{"a":1020000000,"b":-1},"8":{"a":142500000,"b":-1},"0":{"a":74500000,"b":63250000},"6":{"a":90000000,"b":-1},"10":{"a":312000000,"b":275000000},"13":{"a":2240000000,"b":1880000000}},"/items/royal_water_robe_bottoms":{"7":{"a":84000000,"b":-1},"12":{"a":920000000,"b":-1},"8":{"a":122500000,"b":-1},"5":{"a":79500000,"b":-1},"2":{"a":61250000,"b":-1},"14":{"a":4900000000,"b":-1},"0":{"a":62000000,"b":55600000},"6":{"a":81000000,"b":-1},"10":{"a":295000000,"b":260000000},"13":{"a":2080000000,"b":-1}},"/items/royal_nature_robe_top":{"7":{"a":106000000,"b":96000000},"12":{"a":1020000000,"b":900000000},"11":{"a":650000000,"b":-1},"5":{"a":82500000,"b":-1},"8":{"a":150000000,"b":-1},"14":{"a":5200000000,"b":-1},"0":{"a":71750000,"b":61500000},"6":{"a":-1,"b":81000000},"10":{"a":336000000,"b":290000000},"13":{"a":-1,"b":1920000000}},"/items/royal_nature_robe_bottoms":{"7":{"a":88500000,"b":84000000},"12":{"a":940000000,"b":840000000},"3":{"a":70000000,"b":-1},"11":{"a":637500000,"b":510000000},"5":{"a":63750000,"b":-1},"8":{"a":137500000,"b":-1},"0":{"a":63000000,"b":56200000},"6":{"a":82500000,"b":-1},"10":{"a":300000000,"b":255000000},"13":{"a":1960000000,"b":-1}},"/items/chrono_gloves":{"12":{"a":118000000,"b":100000000},"7":{"a":12500000,"b":12250000},"5":{"a":6625000,"b":-1},"16":{"a":2800000000,"b":-1},"10":{"a":44800000,"b":40000000},"2":{"a":5900000,"b":-1},"8":{"a":22000000,"b":-1},"0":{"a":5560000,"b":5040000},"15":{"a":1350000000,"b":-1},"14":{"a":400000000,"b":208000000},"11":{"a":87000000,"b":-1},"6":{"a":12000000,"b":-1},"13":{"a":265000000,"b":-1}},"/items/pathseeker_boots":{"7":{"a":94000000,"b":75000000},"12":{"a":765000000,"b":687500000},"9":{"a":232000000,"b":-1},"8":{"a":122500000,"b":-1},"5":{"a":-1,"b":70000000},"15":{"a":4720000000,"b":-1},"14":{"a":3760000000,"b":-1},"0":{"a":76800000,"b":70000000},"6":{"a":87000000,"b":-1},"10":{"a":232000000,"b":208000000},"13":{"a":1740000000,"b":-1}},"/items/bishops_codex":{"7":{"a":94000000,"b":81000000},"12":{"a":765000000,"b":-1},"9":{"a":192000000,"b":-1},"11":{"a":432000000,"b":-1},"5":{"a":75000000,"b":70000000},"14":{"a":3120000000,"b":-1},"0":{"a":78300000,"b":70500000},"6":{"a":96000000,"b":-1},"10":{"a":245000000,"b":232000000},"13":{"a":1740000000,"b":1400000000}},"/items/guzzling_pouch":{"7":{"a":490000000,"b":440000000},"12":{"a":2750000000,"b":-1},"9":{"a":855000000,"b":725000000},"11":{"a":1680000000,"b":-1},"5":{"a":368000000,"b":330000000},"0":{"a":-1,"b":325200000},"6":{"a":416000000,"b":368000000},"10":{"a":1020000000,"b":1000000000},"8":{"a":590000000,"b":-1}},"/items/acrobatic_hood":{"7":{"a":82500000,"b":75000000},"12":{"a":920000000,"b":810000000},"8":{"a":110000000,"b":-1},"5":{"a":72500000,"b":-1},"2":{"a":73750000,"b":-1},"14":{"a":3840000000,"b":-1},"0":{"a":61500000,"b":55400000},"6":{"a":79500000,"b":-1},"10":{"a":245000000,"b":220000000},"13":{"a":1740000000,"b":-1}},"/items/marksman_bracers":{"7":{"a":92000000,"b":88500000},"12":{"a":780000000,"b":737500000},"11":{"a":560000000,"b":-1},"8":{"a":122500000,"b":-1},"14":{"a":2950000000,"b":-1},"0":{"a":77100000,"b":69500000},"6":{"a":88500000,"b":-1},"10":{"a":245000000,"b":236000000},"13":{"a":1500000000,"b":-1}},"/items/maelstrom_plate_body":{"7":{"a":104000000,"b":96000000},"12":{"a":885000000,"b":750000000},"11":{"a":687500000,"b":408000000},"5":{"a":88500000,"b":73750000},"0":{"a":79500000,"b":70500000},"6":{"a":98000000,"b":-1},"10":{"a":285000000,"b":255000000},"13":{"a":1680000000,"b":1450000000}},"/items/maelstrom_plate_legs":{"7":{"a":90000000,"b":75000000},"12":{"a":795000000,"b":780000000},"9":{"a":245000000,"b":-1},"11":{"a":600000000,"b":-1},"5":{"a":71250000,"b":62500000},"8":{"a":125000000,"b":-1},"1":{"a":68750000,"b":-1},"0":{"a":60500000,"b":57200000},"6":{"a":81000000,"b":68750000},"10":{"a":260000000,"b":212000000},"13":{"a":1710000000,"b":-1}},"/items/kraken_tunic":{"7":{"a":100000000,"b":96000000},"12":{"a":1040000000,"b":-1},"8":{"a":156000000,"b":-1},"5":{"a":85500000,"b":-1},"1":{"a":94000000,"b":-1},"0":{"a":78600000,"b":70250000},"6":{"a":96000000,"b":-1},"10":{"a":318000000,"b":285000000},"13":{"a":1840000000,"b":1800000000}},"/items/kraken_chaps":{"7":{"a":92000000,"b":81000000},"12":{"a":920000000,"b":885000000},"3":{"a":68750000,"b":-1},"11":{"a":500000000,"b":-1},"5":{"a":73750000,"b":-1},"8":{"a":116000000,"b":-1},"14":{"a":4640000000,"b":-1},"0":{"a":66000000,"b":60000000},"6":{"a":82500000,"b":-1},"10":{"a":270000000,"b":250000000},"13":{"a":1740000000,"b":1650000000}},"/items/radiant_hat":{"3":{"a":765000,"b":-1},"4":{"a":3180000,"b":-1},"2":{"a":810000,"b":-1},"0":{"a":414400,"b":-1},"6":{"a":4720000,"b":-1},"5":{"a":2500000,"b":-1}},"/items/flaming_robe_top":{"7":{"a":1225000,"b":-1},"8":{"a":2320000,"b":-1},"3":{"a":360000,"b":-1},"4":{"a":408000,"b":-1},"5":{"a":285000,"b":-1},"2":{"a":250000,"b":-1},"1":{"a":270000,"b":-1},"0":{"a":260000,"b":231200},"6":{"a":700000,"b":-1},"10":{"a":4640000,"b":3760000},"13":{"a":59000000,"b":-1}},"/items/flaming_robe_bottoms":{"7":{"a":1020000,"b":-1},"9":{"a":4400000,"b":-1},"3":{"a":306000,"b":-1},"10":{"a":6875000,"b":5700000},"0":{"a":207200,"b":178800},"5":{"a":384000,"b":-1},"2":{"a":300000,"b":-1}},"/items/sorcerer_boots":{"7":{"a":1325000,"b":1160000},"12":{"a":20800000,"b":18000000},"9":{"a":5300000,"b":-1},"3":{"a":520000,"b":-1},"5":{"a":490000,"b":-1},"15":{"a":159000000,"b":-1},"1":{"a":675000,"b":-1},"14":{"a":79500000,"b":67500000},"0":{"a":544000,"b":516000},"6":{"a":810000,"b":-1},"10":{"a":6500000,"b":5500000},"13":{"a":45600000,"b":-1}},"/items/aqua_arrow":{"0":{"a":40000,"b":39200}},"/items/berserk":{"0":{"a":219200,"b":216800}},"/items/cleave":{"0":{"a":44000,"b":43840}},"/items/crippling_slash":{"0":{"a":55800,"b":49200}},"/items/critical_aura":{"0":{"a":1936000,"b":1904000}},"/items/elemental_affinity":{"0":{"a":270000,"b":269000}},"/items/elusiveness":{"0":{"a":139000,"b":138000}},"/items/entangle":{"0":{"a":34080,"b":33840}},"/items/fierce_aura":{"0":{"a":3036000,"b":3012000}},"/items/fireball":{"0":{"a":8430,"b":8400}},"/items/firestorm":{"0":{"a":143000,"b":142500}},"/items/flame_arrow":{"0":{"a":35760,"b":33000}},"/items/flame_blast":{"0":{"a":35520,"b":33720}},"/items/fracturing_impact":{"0":{"a":50800,"b":50200}},"/items/frenzy":{"0":{"a":432000,"b":428800}},"/items/frost_surge":{"0":{"a":615000,"b":612500}},"/items/guardian_aura":{"0":{"a":1116000,"b":1008000}},"/items/heal":{"0":{"a":44480,"b":39520}},"/items/ice_spear":{"0":{"a":37760,"b":35280}},"/items/impale":{"0":{"a":38720,"b":35760}},"/items/insanity":{"0":{"a":956000,"b":900000}},"/items/invincible":{"0":{"a":924000,"b":912000}},"/items/life_drain":{"0":{"a":55600,"b":53400}},"/items/maim":{"0":{"a":147500,"b":147000}},"/items/mana_spring":{"0":{"a":127000,"b":126500}},"/items/minor_heal":{"0":{"a":3024,"b":3012}},"/items/mystic_aura":{"0":{"a":1004000,"b":976000}},"/items/natures_veil":{"0":{"a":665000,"b":662500}},"/items/penetrating_shot":{"0":{"a":162600,"b":149500}},"/items/penetrating_strike":{"0":{"a":227200,"b":205600}},"/items/pestilent_shot":{"0":{"a":134000,"b":122000}},"/items/poke":{"0":{"a":3312,"b":3300}},"/items/precision":{"0":{"a":68750,"b":68250}},"/items/provoke":{"0":{"a":472000,"b":441600}},"/items/puncture":{"0":{"a":166200,"b":165600}},"/items/quick_aid":{"0":{"a":177600,"b":177000}},"/items/quick_shot":{"0":{"a":3036,"b":2990}},"/items/rain_of_arrows":{"0":{"a":150600,"b":150000}},"/items/rejuvenate":{"0":{"a":180800,"b":159600}},"/items/retribution":{"0":{"a":67250,"b":61250}},"/items/revive":{"0":{"a":924000,"b":908000}},"/items/scratch":{"0":{"a":3276,"b":2780}},"/items/shield_bash":{"0":{"a":54600,"b":50800}},"/items/silencing_shot":{"0":{"a":151200,"b":148000}},"/items/smack":{"0":{"a":3204,"b":3192}},"/items/smoke_burst":{"0":{"a":238400,"b":237600}},"/items/speed_aura":{"0":{"a":2780000,"b":2650000}},"/items/spike_shell":{"0":{"a":141500,"b":139500}},"/items/steady_shot":{"0":{"a":148000,"b":146000}},"/items/stunning_blow":{"0":{"a":150600,"b":149000}},"/items/sweep":{"0":{"a":34920,"b":33600}},"/items/taunt":{"0":{"a":69250,"b":66750}},"/items/toughness":{"0":{"a":68750,"b":66250}},"/items/toxic_pollen":{"0":{"a":312000,"b":310800}},"/items/vampirism":{"0":{"a":184000,"b":165000}},"/items/water_strike":{"0":{"a":25400,"b":24800}},"/items/gemini_gloves":{"7":{"a":330000000,"b":216000000},"12":{"a":1710000000,"b":1620000000},"3":{"a":-1,"b":3000000},"2":{"a":-1,"b":3000000},"1":{"a":-1,"b":3000000},"0":{"a":241000000,"b":220000000},"10":{"a":590000000,"b":530000000}}}
 };
 
 // Exact MWI Enhancement Bonus Table (+0 to +20, Pouches receive 1x bonus)
@@ -1251,17 +1253,10 @@ function getLiveOrion5Price() {
   return p0 || 1710000000;
 }
 
-// Exact recursive Philosopher's Mirror + Market Swap (4% tax) multi-step upgrade cost calculator for ANY gear!
-// Supports arbitrary fromEnh -> toEnh (e.g. +12->+13, +12->+14 via +13+Mirror keeping owned +12, +14->+16 via +13×2 + +12 + Mirror×3).
-// Always prices using the base (non-refined) gear's liquid market prices (since ★ refined gear tracks base price delta).
-function calcGearUpgradeCost(itemId, fromEnh, toEnh) {
-  toEnh = Math.min(20, toEnh);
-  if (!itemId || toEnh <= fromEnh) return null;
-  const baseId = itemId.endsWith('_refined') ? itemId.replace(/_refined$/, '') : itemId;
-  const TAX = 0.04;
+// Helper: exact recursive DP to OBTAIN a base gear piece at +k (0..maxEnh):
+// <= +13 direct market buy; >= +14 recursive Philosopher's Mirror (+14 = +13 + +12 + Mirror, etc.)
+function buildGearMinGetTable(baseId, maxEnh) {
   const mirrorPrice = getEnhMarketPrice('philosophers_mirror', 0) || 592000000;
-
-  // Helper: get buy price for direct purchase of +k (in ask/mid mode, avoid lowball Bid-only entries on +14+!)
   function getDirectBuyPrice(k) {
     const it = getEnhMarketEntry(baseId, k);
     if (!it) return 0;
@@ -1269,16 +1264,12 @@ function calcGearUpgradeCost(itemId, fromEnh, toEnh) {
     if (k >= 14 && state.priceMode !== 'bid') return a;
     return getEnhMarketPrice(baseId, k);
   }
-
-  // Recursive DP: minimum cost to OBTAIN the base gear at enhancement level k (0..toEnh)
   const minGet = [];
-  for (let k = 0; k <= toEnh; k++) {
+  for (let k = 0; k <= maxEnh; k++) {
     const directBuy = getDirectBuyPrice(k);
     let best = (directBuy > 0)
       ? { cost: directBuy, buys: { [k]: 1 }, mirrors: 0 }
       : { cost: Infinity, buys: {}, mirrors: 0 };
-
-    // Philosopher's Mirror combines (k-1) + (k-2) + 1 Mirror -> k
     if (k >= 2 && isFinite(minGet[k - 1].cost) && isFinite(minGet[k - 2].cost)) {
       const mCost = minGet[k - 1].cost + minGet[k - 2].cost + mirrorPrice;
       if (mCost < best.cost) {
@@ -1295,19 +1286,45 @@ function calcGearUpgradeCost(itemId, fromEnh, toEnh) {
     }
     minGet[k] = best;
   }
+  return { minGet, getDirectBuyPrice, mirrorPrice };
+}
+
+function fmtGearMirPlan(buys, mirrors) {
+  const parts = Object.entries(buys)
+    .sort((a, b) => Number(b[0]) - Number(a[0]))
+    .map(([e, cnt]) => cnt > 1 ? `+${e}×${cnt}` : `+${e}`);
+  if (mirrors > 0) parts.push(`賢者鏡×${mirrors}`);
+  return parts.join(' + ');
+}
+
+function calcGearObtainCost(itemId, targetEnh) {
+  targetEnh = Math.max(0, Math.min(20, targetEnh));
+  if (!itemId) return null;
+  const baseId = itemId.endsWith('_refined') ? itemId.replace(/_refined$/, '') : itemId;
+  const baseTag = itemId.endsWith('_refined') ? '原版' : '';
+  const { minGet } = buildGearMinGetTable(baseId, targetEnh);
+  const best = minGet[targetEnh];
+  if (!best || !isFinite(best.cost)) return null;
+  const label = best.mirrors > 0
+    ? `${baseTag}鏡合：${fmtGearMirPlan(best.buys, best.mirrors)}`
+    : `${baseTag}直購+${targetEnh}`;
+  return { cost: best.cost, method: best.mirrors > 0 ? 'mirror' : 'buy', label };
+}
+
+// Exact recursive Philosopher's Mirror + Market Swap (4% tax) multi-step upgrade cost calculator for ANY gear!
+// Supports arbitrary fromEnh -> toEnh (e.g. +12->+13, +12->+14 via +13+Mirror keeping owned +12, +14->+16 via +13×2 + +12 + Mirror×3).
+// Always prices using the base (non-refined) gear's liquid market prices (since ★ refined gear tracks base price delta).
+function calcGearUpgradeCost(itemId, fromEnh, toEnh) {
+  toEnh = Math.min(20, toEnh);
+  if (!itemId || toEnh <= fromEnh) return null;
+  const baseId = itemId.endsWith('_refined') ? itemId.replace(/_refined$/, '') : itemId;
+  const TAX = 0.04;
+  const { minGet, getDirectBuyPrice, mirrorPrice } = buildGearMinGetTable(baseId, toEnh);
 
   function mergeBuys(a, b) {
     const out = { ...a };
     for (const [k, v] of Object.entries(b)) out[k] = (out[k] || 0) + v;
     return out;
-  }
-
-  function fmtMirPlan(buys, mirrors) {
-    const parts = Object.entries(buys)
-      .sort((a, b) => Number(b[0]) - Number(a[0]))
-      .map(([e, cnt]) => cnt > 1 ? `+${e}×${cnt}` : `+${e}`);
-    if (mirrors > 0) parts.push(`賢者鏡×${mirrors}`);
-    return parts.join(' + ');
   }
 
   const baseTag = itemId.endsWith('_refined') ? '原版' : '';
@@ -1374,7 +1391,7 @@ function calcGearUpgradeCost(itemId, fromEnh, toEnh) {
   if (!best || !isFinite(best.cost)) return null;
   const labelParts = [];
   if (best.swaps.length) labelParts.push(best.swaps.join(' → '));
-  if (best.mirrors > 0) labelParts.push(`鏡合：${fmtMirPlan(best.buys, best.mirrors)}`);
+  if (best.mirrors > 0) labelParts.push(`鏡合：${fmtGearMirPlan(best.buys, best.mirrors)}`);
   return {
     cost: best.cost,
     method: best.mirrors > 0 ? 'mirror' : 'swap',
@@ -3543,37 +3560,152 @@ window.dpsLoadPreset = function(key) {
   renderDpsTab(computeCosts());
 };
 
+// Exact MWI Ability Experience Table (Lv.1 ~ Lv.200, 1-indexed)
+const ABILITY_XP_TABLE = [
+  0,
+  0, 33, 76, 132, 202, 286, 386, 503, 637, 791,
+  964, 1159, 1377, 1620, 1891, 2192, 2525, 2893, 3300, 3750,
+  4247, 4795, 5400, 6068, 6805, 7618, 8517, 9508, 10604, 11814,
+  13151, 14629, 16262, 18068, 20064, 22271, 24712, 27411, 30396, 33697,
+  37346, 41381, 45842, 50773, 56222, 62243, 68895, 76242, 84355, 93311,
+  103195, 114100, 126127, 139390, 154009, 170118, 187863, 207403, 228914, 252584,
+  278623, 307256, 338731, 373318, 411311, 453030, 498824, 549074, 604193, 664632,
+  730881, 803472, 882985, 970050, 1065351, 1169633, 1283701, 1408433, 1544780, 1693774,
+  1856536, 2034279, 2228321, 2440088, 2671127, 2923113, 3197861, 3497335, 3823663, 4179145,
+  4566274, 4987741, 5446463, 5945587, 6488521, 7078945, 7720834, 8418485, 9176537, 10000000,
+  11404976, 12904567, 14514400, 16242080, 18095702, 20083886, 22215808, 24501230, 26950540, 29574787,
+  32385721, 35395838, 38618420, 42067584, 45758332, 49706603, 53929328, 58444489, 63271179, 68429670,
+  73941479, 79829440, 86117783, 92832214, 100000000, 114406130, 130118394, 147319656, 166147618, 186752428,
+  209297771, 233962072, 260939787, 290442814, 322702028, 357968938, 396517495, 438646053, 484679494, 534971538,
+  589907252, 649905763, 715423218, 786955977, 865044093, 950275074, 1043287971, 1144777804, 1255500373, 1376277458,
+  1508002470, 1651646566, 1808265285, 1979005730, 2165114358, 2367945418, 2588970089, 2829786381, 3092129857, 3377885250,
+  3689099031, 4027993033, 4396979184, 4798675471, 5235923207, 5711805728, 6229668624, 6793141628, 7406162301, 8073001662,
+  8798291902, 9587056372, 10444742007, 11377254401, 12390995728, 13492905745, 14690506120, 15991948361, 17406065609, 18942428633,
+  20611406335, 22424231139, 24393069640, 26531098945, 28852589138, 31372992363, 34109039054, 37078841860, 40302007875, 43799759843,
+  47595067021, 51712786465, 56179815564, 61025256696, 66280594953, 71979889960, 78159982881, 84860719814, 92125192822, 100000000000
+];
+// Starter ability books give 50 XP per book; all other 48 ability books give 500 XP per book
+const STARTER_50XP_BOOKS = new Set([
+  'entangle', 'fireball', 'minor_heal', 'poke', 'quick_shot', 'scratch', 'smack', 'water_strike'
+]);
+
+function calcAbilityLevelUpCost(abId, fromLv, toLv) {
+  fromLv = Math.max(1, Math.min(200, Math.floor(Number(fromLv) || 1)));
+  toLv   = Math.max(1, Math.min(200, Math.floor(Number(toLv) || 1)));
+  if (!abId || toLv <= fromLv) return null;
+  const xpNeeded = ABILITY_XP_TABLE[toLv] - ABILITY_XP_TABLE[fromLv];
+  const xpPerBook = STARTER_50XP_BOOKS.has(abId) ? 50 : 500;
+  const books = Math.ceil(xpNeeded / xpPerBook);
+  const unitPrice = getEnhMarketPrice(abId, 0);
+  return {
+    xpNeeded,
+    xpPerBook,
+    books,
+    unitPrice,
+    cost: unitPrice > 0 ? books * unitPrice : 0
+  };
+}
+
+function renderDpsAbilityQuickBar() {
+  const bar = document.getElementById('dpsAbilityQuickBar');
+  if (!bar) return;
+  const abList = dpsState.A.abilities || [];
+  const btns = [];
+  abList.forEach((ab, idx) => {
+    if (!ab || !ab.id || !DPS_ABILITIES[ab.id]) return;
+    const bAb = dpsState.B.abilities?.[idx];
+    const aLv = Math.max(1, Number(ab.lv) || 1);
+    const bLv = (bAb && bAb.id === ab.id) ? Math.max(1, Number(bAb.lv) || 1) : aLv;
+    const diff = bLv - aLv;
+    const shortName = DPS_ABILITIES[ab.id].n || ab.id;
+    const badge = diff > 0 ? ` <span style="color:var(--gold);font-weight:700;">(+${diff})</span>` : '';
+    btns.push(`<button class="sm" onclick="dpsQuickTest('ab_plus1:${idx}')">📘 ${shortName}+1${badge}</button>`);
+  });
+  if (btns.length === 0) {
+    bar.innerHTML = `<span class="small-note">單項技能+1（可連按疊加）：A 組目前未裝備技能</span>`;
+  } else {
+    bar.innerHTML = `<span class="small-note" style="align-self:center;margin-right:2px;">單項技能+1（可連按疊加）：</span>`
+      + btns.join('')
+      + `<button class="sm" onclick="dpsCopyAToB()" style="opacity:.85;">↺ 歸零</button>`;
+  }
+}
+
 window.dpsQuickTest = function(mode) {
-  const isGearEnh = (mode === 'wep_plus1' || mode === 'armor_all_plus1' || mode.startsWith('slot_plus1:'));
-  // Cumulative stacking when repeatedly clicking gear enhancement buttons; fresh reset from A when switching modes
-  const b = (isGearEnh && dpsState.lastQuickGroup === 'gear_enh')
+  const isGearEnh = (mode === 'wep_plus1' || mode === 'armor_all_plus1' || mode === 'gemini_gloves_10' || mode.startsWith('slot_plus1:'));
+  const isAbLv    = mode.startsWith('ab_plus1:');
+  const groupKey  = isGearEnh ? 'gear_enh' : (isAbLv ? 'ability_lv' : mode);
+  // Cumulative stacking within gear enhancement row OR within ability level row; fresh reset from A when switching modes
+  const b = ((isGearEnh || isAbLv) && dpsState.lastQuickGroup === groupKey)
     ? cloneCfg(dpsState.B)
     : cloneCfg(dpsState.A);
-  dpsState.lastQuickGroup = isGearEnh ? 'gear_enh' : mode;
+  dpsState.lastQuickGroup = groupKey;
 
   const costs = computeCosts();
   const cOrion5 = dpsState.A.eq.belt.id ? 0 : getLiveOrion5Price();
   let note = '';
   let estB = 5;
 
-  if (isGearEnh) {
+  function roundBillions(gold) {
+    if (gold <= 0) return 0;
+    const bVal = gold / 1e9;
+    if (bVal < 1)  return Math.round(bVal * 10000) / 10000;
+    if (bVal < 10) return Math.round(bVal * 1000) / 1000;
+    return Math.round(bVal * 100) / 100;
+  }
+
+  if (isAbLv) {
+    const idx = Number(mode.split(':')[1]);
+    if (b.abilities?.[idx]?.id) {
+      b.abilities[idx].lv = Math.min(200, (Number(b.abilities[idx].lv) || 1) + 1);
+    }
+    let totalCost = 0;
+    const details = [];
+    const missing = [];
+    (dpsState.A.abilities || []).forEach((aAb, i) => {
+      const bAb = b.abilities?.[i];
+      if (!aAb || !aAb.id || !bAb || bAb.id !== aAb.id) return;
+      const fromLv = Math.max(1, Number(aAb.lv) || 1);
+      const toLv   = Math.max(1, Number(bAb.lv) || 1);
+      if (toLv <= fromLv) return;
+      const abName = DPS_ABILITIES[aAb.id]?.n || aAb.id;
+      const info = calcAbilityLevelUpCost(aAb.id, fromLv, toLv);
+      if (info && info.cost > 0) {
+        totalCost += info.cost;
+        details.push(`📘 ${abName} Lv.${fromLv}→${toLv}（+${toLv - fromLv}）：<strong>${fmtGold(info.cost)}</strong> <span style="opacity:.8">(${info.xpNeeded.toLocaleString()} XP ÷ ${info.xpPerBook}/本 ＝ ${info.books.toLocaleString()} 本 × ${fmtGold(info.unitPrice)})</span>`);
+      } else if (info) {
+        missing.push(`📘 ${abName} Lv.${fromLv}→${toLv}（需 ${info.books.toLocaleString()} 本，市場無書價）`);
+      }
+    });
+    if (details.length === 0 && missing.length === 0) {
+      estB = 0;
+      note = `⚠️ 對應技能已達 Lv.200 或未裝備。`;
+    } else {
+      estB = roundBillions(totalCost);
+      const title = `📘 B 組技能書升級對比（可繼續連按疊加，按「↺ 歸零」重置）｜合計花費 <strong>${fmtGold(totalCost)}</strong>${missing.length ? '（另有缺價技能書未計入）' : ''}：`;
+      note = `${title}<br/>` + [...details, ...missing].map(d => `• ${d}`).join('<br/>');
+    }
+  } else if (isGearEnh) {
     const ALL_ENH_SLOTS = [
       ['main_hand', '武器'],
       ['head', '頭部'], ['body', '上衣'], ['legs', '褲子'],
       ['hands', '手套'], ['feet', '鞋子'], ['off_hand', '副手'], ['pouch', '暴飲(袋子)']
     ];
     const ARMOR_ONLY = ['head', 'body', 'legs', 'hands', 'feet', 'off_hand', 'pouch'];
-    const incSlots = mode === 'armor_all_plus1'
-      ? ARMOR_ONLY
-      : [mode === 'wep_plus1' ? 'main_hand' : mode.split(':')[1]];
 
-    for (const sk of incSlots) {
-      const slot = b.eq[sk];
-      if (!slot || !slot.id) continue;
-      slot.enh = Math.min(20, (slot.enh || 0) + 1);
+    if (mode === 'gemini_gloves_10') {
+      b.eq.hands = { id: 'gemini_gloves', enh: 10 };
+    } else {
+      const incSlots = mode === 'armor_all_plus1'
+        ? ARMOR_ONLY
+        : [mode === 'wep_plus1' ? 'main_hand' : mode.split(':')[1]];
+      for (const sk of incSlots) {
+        const slot = b.eq[sk];
+        if (!slot || !slot.id) continue;
+        slot.enh = Math.min(20, (slot.enh || 0) + 1);
+      }
     }
 
-    // Recompute exact multi-step upgrade cost across ALL slots where B.enh > A.enh
+    // Recompute exact multi-step upgrade / cross-item swap cost across ALL changed slots
     let totalCost = 0;
     const details = [];
     const missing = [];
@@ -3581,16 +3713,39 @@ window.dpsQuickTest = function(mode) {
       const aSlot = dpsState.A.eq[slotKey];
       const bSlot = b.eq[slotKey];
       if (!bSlot || !bSlot.id) continue;
-      const fromE = (aSlot && aSlot.id === bSlot.id) ? (aSlot.enh || 0) : 0;
+      const sameItem = Boolean(aSlot && aSlot.id === bSlot.id);
+      const fromE = sameItem ? (aSlot.enh || 0) : 0;
       const toE = bSlot.enh || 0;
-      if (toE <= fromE) continue;
+      if (sameItem && toE <= fromE) continue;
       const itemName = COMBAT_EQ_DB[bSlot.id]?.n || bSlot.id;
-      const upg = calcGearUpgradeCost(bSlot.id, fromE, toE);
-      if (upg && isFinite(upg.cost) && upg.cost > 0) {
-        totalCost += upg.cost;
-        details.push(`${slotZh}「${itemName}」+${fromE}→+${toE}（+${toE - fromE}）：<strong>${fmtGold(upg.cost)}</strong> <span style="opacity:.8">(${upg.label})</span>`);
+
+      if (sameItem) {
+        const upg = calcGearUpgradeCost(bSlot.id, fromE, toE);
+        if (upg && isFinite(upg.cost) && upg.cost > 0) {
+          totalCost += upg.cost;
+          details.push(`${slotZh}「${itemName}」+${fromE}→+${toE}（+${toE - fromE}）：<strong>${fmtGold(upg.cost)}</strong> <span style="opacity:.8">(${upg.label})</span>`);
+        } else {
+          missing.push(`${slotZh}「${itemName}」+${fromE}→+${toE}（市場無價）`);
+        }
       } else {
-        missing.push(`${slotZh}「${itemName}」+${fromE}→+${toE}（市場無價）`);
+        // Cross-item swap (e.g. Chrono Gloves +14 -> Gemini Gloves +10 / +11 / +12 / +13 / +14...)
+        const obtain = calcGearObtainCost(bSlot.id, toE);
+        const oldId = aSlot?.id || '';
+        const oldEnh = aSlot?.enh || 0;
+        const oldName = oldId ? (COMBAT_EQ_DB[oldId]?.n || oldId) : '';
+        const oldBaseId = oldId.endsWith('_refined') ? oldId.replace(/_refined$/, '') : oldId;
+        const oldRaw = oldBaseId ? getEnhMarketPrice(oldBaseId, oldEnh) : 0;
+        const oldNet = oldRaw * 0.96; // 4% MWI market tax on selling old item
+        if (obtain && isFinite(obtain.cost) && obtain.cost > 0) {
+          const net = Math.max(0, obtain.cost - oldNet);
+          totalCost += net;
+          const sellNote = oldId
+            ? (oldRaw > 0 ? ` － 賣${oldName}+${oldEnh}(${fmtGold(oldRaw)}×0.96)` : `；原${oldName}+${oldEnh}無價未扣`)
+            : '';
+          details.push(`${slotZh}換裝「${itemName} +${toE}」：<strong>${fmtGold(net)}</strong> <span style="opacity:.8">(${obtain.label} ${fmtGold(obtain.cost)}${sellNote})</span>`);
+        } else {
+          missing.push(`${slotZh}換裝「${itemName} +${toE}」（市場無 +${toE} 掛單或鏡合缺料）`);
+        }
       }
     }
 
@@ -3598,8 +3753,8 @@ window.dpsQuickTest = function(mode) {
       estB = 0;
       note = `⚠️ 對應部位目前未裝備物品或已達 +20。`;
     } else {
-      estB = totalCost > 0 ? Math.round(totalCost / 1e9 * 100) / 100 : 0;
-      const title = `⚔️🛡️ B 組累計強化對比（共 ${details.length + missing.length} 個部位，可繼續連按疊加，按「↺ 歸零」重置）｜合計花費 <strong>${fmtGold(totalCost)}</strong>${missing.length ? '（另有缺價部位未計入）' : ''}：`;
+      estB = roundBillions(totalCost);
+      const title = `⚔️🛡️ B 組累計強化／換裝對比（共 ${details.length + missing.length} 個部位，點「🧤 手套+1」等按鈕可繼續疊加，按「↺ 歸零」重置）｜合計花費 <strong>${fmtGold(totalCost)}</strong>${missing.length ? '（另有缺價部位未計入）' : ''}：`;
       note = `${title}<br/>` + [...details, ...missing].map(d => `• ${d}`).join('<br/>');
     }
   } else if (mode === 'g6_echo' || mode === 'g6_smite') {
@@ -3803,7 +3958,7 @@ function renderDpsEditor() {
     <div style="display:grid;grid-template-columns:46px 1fr 68px;gap:6px;align-items:center;margin-bottom:6px;">
       <span class="small-note">${i===0?'特殊':'技能'+i}</span>
       <select data-dps-ab="${i}" data-field="id">${buildAbSelectOpts(cfg.abilities[i].id, i === 0)}</select>
-      <input type="number" min="1" max="150" data-dps-ab="${i}" data-field="lv" value="${cfg.abilities[i].lv}" title="技能等級" />
+      <input type="number" min="1" max="200" data-dps-ab="${i}" data-field="lv" value="${cfg.abilities[i].lv}" title="技能等級" />
     </div>`).join('');
 
   const talAffixOpts = sel => `<option value="">（空）</option>` + AFFIXES
@@ -3879,6 +4034,7 @@ function renderDpsEditor() {
       const idx = Number(e.target.dataset.dpsAb);
       const f = e.target.dataset.field;
       cfg.abilities[idx][f] = f === 'lv' ? (Number(e.target.value) || 1) : e.target.value;
+      renderDpsAbilityQuickBar();
       renderDpsOutputs(computeCosts());
     });
   });
@@ -4191,6 +4347,7 @@ function renderDpsOutputs(costs) {
 }
 
 function renderDpsTab(costs) {
+  renderDpsAbilityQuickBar();
   renderDpsEditor();
   renderDpsOutputs(costs);
 }
