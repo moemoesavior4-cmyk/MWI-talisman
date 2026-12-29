@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Milky Way Idle — Skilling Talisman Advisor &amp; Belt Loadout</title>
+<link rel="stylesheet" href="shared/styles.css" />
+</head>
+<body class="mode-skilling">
+<div class="container">
+  <nav class="top-nav">
+    <div class="mode-switch">
+      <a class="mode-link" href="index.html" data-i18n="nav.combat">⚔️ 戰鬥符石模擬器</a>
+      <a class="mode-link active-skilling" href="skilling.html" data-i18n="nav.skilling">🌿 生活符石模擬器</a>
+    </div>
+    <div class="lang-switch">
+      <span class="small-note" data-i18n="nav.langLabel">語言：</span>
+      <button class="lang-btn" data-lang="zh-TW">繁體中文</button>
+      <button class="lang-btn" data-lang="zh">简体中文</button>
+      <button class="lang-btn" data-lang="en">English</button>
+    </div>
+  </nav>
+
+  <header>
+    <div class="title-wrap">
+      <h1>
+        <span data-i18n="hdr.skillingTitle">🌌 Milky Way Idle — 生活符石洗練顧問</span>
+        <span id="headerClassBadge" style="font-size:0.82rem;color:var(--green);font-weight:700;">🌿 全生活通用</span>
+        <span style="font-size:0.75rem;padding:2px 9px;border-radius:999px;background:rgba(192,132,252,0.16);border:1px solid rgba(192,132,252,0.45);color:#e9d5ff;font-weight:600;letter-spacing:0.4px;">✦ Made by Aether</span>
+      </h1>
+      <div class="sub" data-i18n="hdr.skillingSub">全 10 大生活專業支援（40 詞條／5 特殊 ✦）· 即時官方市價精算 · 最省洗法、模擬器與腰帶 3 槽總加成配裝器</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span id="priceStatus" class="status-pill warn" data-i18n="hdr.loadingPrice">載入內建價格中…</span>
+      <button id="btnRefresh" class="primary sm" data-i18n="hdr.btnRefresh">🔄 重新抓取官方市價</button>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="ctrl-group">
+      <label for="priceMode" data-i18n="ctrl.priceMode">計價基準：</label>
+      <select id="priceMode">
+        <option value="ask" data-i18n="ctrl.priceAsk">掃賣單 Ask（立刻買到）</option>
+        <option value="mid" data-i18n="ctrl.priceMid">買賣均價 Mid</option>
+        <option value="bid" data-i18n="ctrl.priceBid">掛買單 Bid（較省錢）</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label for="sourceMode" data-i18n="ctrl.sourceMode">靈珠／核心取得：</label>
+      <select id="sourceMode">
+        <option value="auto" data-i18n="ctrl.srcAuto">自動取最省（min 市價 / 自製）</option>
+        <option value="craft" data-i18n="ctrl.srcCraft">全部自己製作</option>
+        <option value="market" data-i18n="ctrl.srcMarket">全部直接買市場</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text);font-weight:600;">
+        <input id="useArtisanTea" type="checkbox" checked />
+        <span data-i18n="ctrl.artisanTea">🍵 工匠茶</span>
+      </label>
+    </div>
+    <div class="ctrl-group">
+      <label for="guzzlingLevel" data-i18n="ctrl.guzzling">🎒 暴飲之囊：</label>
+      <select id="guzzlingLevel"></select>
+      <span id="artisanEffBadge" class="tag craft">-11.29%</span>
+    </div>
+    <div class="ctrl-group">
+      <label for="beltType" data-i18n="ctrl.belt">🥋 腰帶：</label>
+      <select id="beltType"></select>
+      <select id="beltEnh"></select>
+      <span id="beltPowerBadge" class="tag hot">+20%</span>
+    </div>
+    <div class="ctrl-group">
+      <label for="buildPreset" data-i18n="ctrl.skillPreset">生活專業／流派：</label>
+      <select id="buildPreset"></select>
+    </div>
+    <div id="prefModeBar" class="pref-bar"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="advisor" data-i18n="tab.advisor">🎯 符石洗練顧問 &amp; 留舊/換新</button>
+    <button class="tab-btn" data-tab="market" data-i18n="tab.market">💰 即時市價 &amp; 自製 vs 直購成本</button>
+    <button class="tab-btn" data-tab="planner" data-i18n="tab.planner">📊 G6 特殊 ✦ 路線比較 &amp; 專注機率</button>
+    <button class="tab-btn" data-tab="odds" data-i18n="tab.odds">🎲 機率／期望花費速查</button>
+    <button class="tab-btn" data-tab="sim" data-i18n="tab.sim">🧪 洗練模擬器 (Craft of Exile 風)</button>
+    <button class="tab-btn" data-tab="loadout" data-i18n="tab.loadout">🥋 腰帶 3 槽總加成配裝器 (A vs B)</button>
+  </div>
+
+  <!-- TAB 1: ADVISOR -->
+  <div id="tab-advisor" class="tab-panel active">
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h2>
+            <span data-i18n="t1.curStone">🪨 目前這顆符石</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="sm" onclick="loadExample('fresh4')" data-i18n="t1.exFresh4">範例：4星白板</button>
+              <button class="sm" onclick="loadExample('g6junk')" data-i18n="t1.exG6Junk">範例：G6廢條</button>
+              <button class="sm" onclick="loadExample('sp1')" data-i18n="t1.exSp1">範例：G1✦特殊</button>
+              <button class="sm" onclick="loadExample('sp5')" data-i18n="t1.exSp5">範例：G5✦特殊</button>
+            </div>
+          </h2>
+
+          <div class="star-bar">
+            <button class="star-btn star-1" data-stars="1" data-i18n="star.1">★ 1星（灰）</button>
+            <button class="star-btn star-2" data-stars="2" data-i18n="star.2">★★ 2星（綠）</button>
+            <button class="star-btn star-3" data-stars="3" data-i18n="star.3">★★★ 3星（藍）</button>
+            <button class="star-btn star-4 active" data-stars="4" data-i18n="star.4">★★★★ 4星（紅）</button>
+          </div>
+
+          <div id="currentLines"></div>
+
+          <div style="margin-top:10px;">
+            <div class="small-note" data-i18n-html="t1.ownedWarn"></div>
+            <div id="ownedSpecialsGrid" class="owned-grid"></div>
+          </div>
+
+          <details style="margin-top:12px;">
+            <summary id="weightSummaryTitle"></summary>
+            <div class="small-note" style="margin-top:6px;" data-i18n="t1.weightNote"></div>
+            <div id="weightEditor" class="weight-grid"></div>
+          </details>
+        </div>
+
+        <div class="card">
+          <h2>
+            <span data-i18n="t1.compareTitle">⚖️ 洗完比對：「保留舊的」vs「採用新的」</span>
+            <button class="sm" onclick="copyCurrentToNew()" data-i18n="t1.copyToNew">📋 複製目前詞條到下方</button>
+          </h2>
+          <div class="small-note" style="margin-bottom:10px;" data-i18n-html="t1.compareNote"></div>
+          <div id="newLines"></div>
+          <div id="compareVerdict"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>
+            <span data-i18n="t1.stratTitle">🧠 最佳洗練策略建議</span>
+            <select id="goalSelect" style="max-width:270px;"></select>
+          </h2>
+
+          <div id="guardBanners"></div>
+
+          <div class="kpi-row">
+            <div class="kpi"><div class="k" data-i18n="t1.kpiScore">流派綜合評分</div><div class="v" id="kpiScore">-</div></div>
+            <div class="kpi"><div class="k" data-i18n="t1.kpiGradeSum">等級倍率總和</div><div class="v" id="kpiGradeSum">-</div></div>
+            <div class="kpi"><div class="k" data-i18n="t1.kpiTier">目前石頭評級</div><div class="v" id="kpiTier">-</div></div>
+          </div>
+
+          <div id="heroRec"></div>
+
+          <h3 data-i18n="t1.actionHeading">📋 行動方案期望成本排序（依即時市價精算）</h3>
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="t1.colStep">建議步驟／靈珠</th>
+                <th class="num" data-i18n="t1.colUnit">單次成本</th>
+                <th class="num" data-i18n="t1.colTries">期望次數</th>
+                <th class="num" data-i18n="t1.colTotal">預期花費</th>
+              </tr>
+            </thead>
+            <tbody id="actionTableBody"></tbody>
+          </table>
+
+          <h3 data-i18n="t1.focusHeading">🎯 專注靈珠「最佳勾選清單」（自動防稀釋）</h3>
+          <div id="focusAdviceBox" class="small-note"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: MARKET & CRAFTING -->
+  <div id="tab-market" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span data-i18n="t2.title">💰 符石核心與 7 種靈珠：即時市價 vs 真實自製成本</span>
+        <span class="small-note" id="core4Summary"></span>
+      </h2>
+      <div id="craftSetupBanner" class="banner good" style="margin-bottom:10px;padding:8px 12px;font-size:0.85rem;"></div>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="t2.colItem">物品（製作等級）</th>
+              <th data-i18n="t2.colRecipe">真實製作配方</th>
+              <th class="num" data-i18n="t2.colCraft">自製成本</th>
+              <th class="num" data-i18n="t2.colMkt">市價 Ask / Bid</th>
+              <th class="num" data-i18n="t2.colEff">採用最省價</th>
+              <th data-i18n="t2.colAdvice">建議</th>
+            </tr>
+          </thead>
+          <tbody id="costTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2 data-i18n="t2.beltTitle">🥋 腰帶價格與槽位一覽</h2>
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="t2.colBelt">腰帶</th>
+              <th data-i18n="t2.colSlotInfo">槽位 / 威力</th>
+              <th class="num" data-i18n="t2.colAsk">賣單 Ask</th>
+              <th class="num" data-i18n="t2.colBid">買單 Bid</th>
+            </tr>
+          </thead>
+          <tbody id="beltTableBody"></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h2 data-i18n="t2.runeTitle">🔮 8 種原料符文即時價格</h2>
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="t2.colRune">符文</th>
+              <th class="num" data-i18n="t2.colAsk">賣單 Ask</th>
+              <th class="num" data-i18n="t2.colBid">買單 Bid</th>
+              <th class="num" data-i18n="t2.colBasis">計價基準</th>
+            </tr>
+          </thead>
+          <tbody id="runeTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PLANNER & MATH -->
+  <div id="tab-planner" class="tab-panel">
+    <div class="card">
+      <h2 data-i18n="t3.routeTitle">🔥 G6 特殊 ✦ 詞條升階精算</h2>
+      <div class="small-note" style="margin-bottom:10px;" data-i18n-html="t3.routeSub"></div>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="t3.colStartG">✦ 起始等級</th>
+            <th class="num" data-i18n="t3.colRouteA">路線 A</th>
+            <th class="num" data-i18n="t3.colRouteB">路線 B</th>
+            <th class="num" data-i18n="t3.colSaved">省下</th>
+            <th data-i18n="t3.colWinner">結論</th>
+          </tr>
+        </thead>
+        <tbody id="routeCompareBody"></tbody>
+      </table>
+      <div class="small-note" style="margin-top:10px;" data-i18n-html="t3.routeNote"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="t3.focusTitle">🎯 專注靈珠「勾選數量 k」機率與防稀釋模擬器</h2>
+      <div id="plannerFocusSub" class="small-note" style="margin-bottom:10px;"></div>
+      <table>
+        <thead>
+          <tr>
+            <th data-i18n="t3.colK">勾選總數 k</th>
+            <th class="num" data-i18n="t3.colPoolW">池總權重</th>
+            <th class="num" data-i18n="t3.colSingleT0">單格中 T0 機率</th>
+            <th class="num" data-i18n="t3.colSingleAny">單格中任一勾選</th>
+            <th class="num" data-i18n="t3.colAtLeast3">4 格中 ≥3 條勾選</th>
+            <th class="num" data-i18n="t3.colAll4">4 格全中勾選（期望花費）</th>
+          </tr>
+        </thead>
+        <tbody id="focusSimBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TAB 4: EXACT ODDS & EXPECTED COST -->
+  <div id="tab-odds" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span data-i18n="t4.title">🌟 4 星符石洗出「特殊 ✦ 詞條」精確機率與期望花費</span>
+        <span class="small-note" data-i18n="t4.autoNote"></span>
+      </h2>
+      <div class="small-note" style="margin-bottom:8px;" data-i18n="t4.pickPrompt"></div>
+      <div class="owned-grid" id="oddsSpecialChecks" style="margin-bottom:10px;"></div>
+      <div id="specialDescCards" class="sp-info-grid" style="margin-bottom:14px;"></div>
+
+      <h3 id="oddsAnyTitle"></h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="t4.colMinG">最低等級門檻</th>
+              <th class="num" data-i18n="t4.colReshP">重塑單次機率</th>
+              <th class="num" data-i18n="t4.colReshEV">重塑期望顆數 / 花費</th>
+              <th class="num" data-i18n="t4.colRefP">重鑄單次機率</th>
+              <th class="num" data-i18n="t4.colRefEV">重鑄期望顆數 / 花費</th>
+            </tr>
+          </thead>
+          <tbody id="oddsAnyBody"></tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top:18px;" data-i18n="t4.singleTitle">2️⃣ 4 星後洗出「指定單一」✦</h3>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="t4.colMinG">最低等級門檻</th>
+              <th class="num" data-i18n="t4.colReshP">重塑單次機率</th>
+              <th class="num" data-i18n="t4.colReshEV">重塑期望顆數 / 花費</th>
+              <th class="num" data-i18n="t4.colRefP">重鑄單次機率</th>
+              <th class="num" data-i18n="t4.colRefEV">重鑄期望顆數 / 花費</th>
+            </tr>
+          </thead>
+          <tbody id="oddsSingleBody"></tbody>
+        </table>
+      </div>
+      <div id="oddsLuckNote" class="banner" style="margin-top:12px;font-size:0.84rem;"></div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="t4.commonTitle">📊 4 星符石「常見等級模板 ＆ 核心詞條」期望顆數與花費速查</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="t4.colCond">目標條件（4 星紅石）</th>
+              <th data-i18n="t4.colOrb">使用靈珠</th>
+              <th class="num" data-i18n="t4.colProb">單次機率</th>
+              <th class="num" data-i18n="t4.colExpN">期望顆數</th>
+              <th class="num" data-i18n="t4.colExpC">期望花費</th>
+              <th class="num" data-i18n="t4.colP90">90% 衰鬼保底線</th>
+            </tr>
+          </thead>
+          <tbody id="oddsCommonBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 5: CRAFT OF EXILE STYLE SIMULATOR -->
+  <div id="tab-sim" class="tab-panel">
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h2>
+            <span data-i18n="t5.benchTitle">🧪 符石洗練工作台</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="sm" onclick="simCraftNew(1, true)" data-i18n="t5.craft1">✨ 做新 1★</button>
+              <button class="sm primary" onclick="simCraftNew(4, true)" data-i18n="t5.craft4">⚡ 直接開 4★紅石</button>
+              <button class="sm" onclick="simCraftNew(4, false)" data-i18n="t5.free4">🆓 免費4★空殼</button>
+            </div>
+          </h2>
+
+          <div id="simStoneView"></div>
+          <div id="simPendingView"></div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.84rem;cursor:pointer;color:#dbeafe;">
+              <input id="simFastMode" type="checkbox" /> <span data-i18n="t5.fastMode"></span>
+            </label>
+            <button id="simUpgradeBtn" class="sm fire" onclick="simUpgradeStar()"></button>
+          </div>
+
+          <div class="orb-grid" id="simOrbGrid"></div>
+
+          <details style="margin-top:14px;" open>
+            <summary data-i18n-html="t5.focusSum"></summary>
+            <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+              <button class="sm fire" onclick="simPresetFocus(8)" data-i18n="t5.presetTop8"></button>
+              <button class="sm" onclick="simPresetFocus(5)" data-i18n="t5.presetTop5"></button>
+              <button class="sm" onclick="simPresetFocus(0)" data-i18n="t5.presetClear"></button>
+            </div>
+            <div id="simFocusPicker" class="focus-picker"></div>
+          </details>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>
+            <span data-i18n="t5.ledgerTitle">💰 本次模擬燒錢帳本</span>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="sm green" onclick="simSendToAdvisor()" data-i18n="t5.sendAdvisor"></button>
+              <button class="sm primary" onclick="skLoadoutImportSim()" data-i18n="t5.sendLoadout"></button>
+              <button class="sm" onclick="simResetLedger()" data-i18n="t5.resetLedger"></button>
+            </div>
+          </h2>
+          <div class="kpi-row">
+            <div class="kpi"><div class="k" data-i18n="t5.kpiGold"></div><div class="v" id="simTotalGold" style="color:var(--gold);">0</div></div>
+            <div class="kpi"><div class="k" data-i18n="t5.kpiOrbs"></div><div class="v" id="simTotalOrbs">0</div></div>
+            <div class="kpi"><div class="k" data-i18n="t5.kpiScore"></div><div class="v" id="simCurScore" style="color:var(--cyan);">0</div></div>
+          </div>
+          <div id="simLedgerPills" class="ledger-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="t5.autoTitle">🤖 自動連洗模擬</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <div>
+              <div class="small-note" style="margin-bottom:4px;" data-i18n="t5.autoOrb"></div>
+              <select id="simAutoOrb" style="width:100%;"></select>
+            </div>
+            <div>
+              <div class="small-note" style="margin-bottom:4px;" data-i18n="t5.autoMax"></div>
+              <input id="simAutoMax" type="number" min="1" max="5000" value="300" style="width:100%;" />
+            </div>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div class="small-note" style="margin-bottom:4px;" data-i18n="t5.autoCond"></div>
+            <select id="simAutoCond" style="width:100%;"></select>
+          </div>
+          <button class="fire" style="width:100%;" onclick="simRunAuto()" data-i18n="t5.autoRun"></button>
+          <div id="simAutoResult" style="margin-top:8px;"></div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="t5.logTitle">📜 近期洗練紀錄</h2>
+          <div id="simLogBox" class="sim-log"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 6: 3-SLOT BELT LOADOUT CALCULATOR (A vs B) -->
+  <div id="tab-loadout" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span data-i18n="sk6.title">🥋 生活腰帶 3 槽總加成配裝器（A 套 vs B 套對比）</span>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="sm" onclick="skLoadoutCopyAToB()" data-i18n="sk6.copyAtoB"></button>
+          <button class="sm green" onclick="skLoadoutImportTab1()" data-i18n="sk6.importTab1"></button>
+          <button class="sm primary" onclick="skLoadoutImportSim()" data-i18n="sk6.importTab5"></button>
+          <button class="sm" onclick="skLoadoutClearSide()" data-i18n="sk6.clearSet"></button>
+        </div>
+      </h2>
+      <div class="small-note" style="margin-bottom:10px;" data-i18n="sk6.sub"></div>
+
+      <div id="skLoadoutAlerts"></div>
+
+      <div class="subtab-bar">
+        <button class="subtab-btn active" id="skEditBtnA" onclick="skLoadoutSelectSide('A')" data-i18n="sk6.editA"></button>
+        <button class="subtab-btn" id="skEditBtnB" onclick="skLoadoutSelectSide('B')" data-i18n="sk6.editB"></button>
+      </div>
+      <div id="skLoadoutMount"></div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span data-i18n="sk6.focusSkill">🔍 重點檢視技能（A 套 vs B 套詳細拆解）：</span>
+        <select id="skFocusSkillSelect"></select>
+      </h2>
+      <div id="skLoadoutKpis" class="dps-kpi-grid" style="margin-bottom:0;"></div>
+    </div>
+
+    <div class="card">
+      <h2>
+        <span data-i18n="sk6.all10Title">📊 全 10 大生活專業總加成總表</span>
+        <div class="subtab-bar" style="margin:0;">
+          <span class="small-note" style="align-self:center;margin-right:4px;" data-i18n="sk6.showSet"></span>
+          <button class="subtab-btn" id="skViewBtn_A" onclick="skLoadoutSetView('A')" data-i18n="sk6.showA"></button>
+          <button class="subtab-btn" id="skViewBtn_B" onclick="skLoadoutSetView('B')" data-i18n="sk6.showB"></button>
+          <button class="subtab-btn active" id="skViewBtn_diff" onclick="skLoadoutSetView('diff')" data-i18n="sk6.showDiff"></button>
+        </div>
+      </h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="sk6.colSkill">生活專業</th>
+              <th class="num" data-i18n="sk6.colSpeed">總速度</th>
+              <th class="num" data-i18n="sk6.colEff">總效率</th>
+              <th class="num" data-i18n="sk6.colXp">總經驗</th>
+              <th data-i18n="sk6.colSpec">生效 ✦ 特殊詞條</th>
+            </tr>
+          </thead>
+          <tbody id="skAll10Body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 data-i18n="sk6.globalTitle">✨ 通用詞條與特殊詞條完整對比（A 套 vs B 套）</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="sk6.colStat">屬性（含腰帶符石威力）</th>
+              <th class="num" data-i18n="sk6.colA">A 套</th>
+              <th class="num" data-i18n="sk6.colB">B 套</th>
+              <th class="num" data-i18n="sk6.colDiff">變化 (B − A)</th>
+            </tr>
+          </thead>
+          <tbody id="skGlobalBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <footer style="text-align:center;margin-top:26px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.08);color:var(--muted);font-size:0.82rem;" data-i18n-html="footer.skilling"></footer>
+</div>
+
+<script src="shared/official-locale.js"></script>
+<script src="shared/game-data.js"></script>
+<script src="shared/i18n.js"></script>
+<script src="shared/market-engine.js"></script>
+<script src="shared/talisman-engine.js"></script>
+<script src="skilling/skilling-config.js"></script>
+<script src="skilling/skilling-loadout.js"></script>
+<script>
+  window.initTalismanApp(window.SKILLING_MODE_CONFIG);
+</script>
+</body>
+</html>
